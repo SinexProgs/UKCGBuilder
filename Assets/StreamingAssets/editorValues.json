@@ -1,0 +1,48 @@
+{
+    "view3D": true,
+    "heightStep": 1,
+    "selectionDrag": 0,
+    "editorMode": 0,
+    "prefabFilterFlag": 31,
+    "showHeightNum": true,
+    "alwaysShowAxes": false,
+    "orthoView": false,
+    "perspTransData": {
+        "position": {
+            "x": -2.0,
+            "y": 10.0,
+            "z": -2.0
+        },
+        "rotation": {
+            "x": 0.3535534143447876,
+            "y": 0.3535534143447876,
+            "z": -0.14644663035869599,
+            "w": 0.8535533547401428
+        },
+        "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+        },
+        "local": true
+    },
+    "orthoTransData": {
+        "position": {
+            "x": -20.0,
+            "y": 22.450000762939454,
+            "z": -20.0
+        },
+        "rotation": {
+            "x": 0.2391176074743271,
+            "y": 0.36964383721351626,
+            "z": -0.0990457683801651,
+            "w": 0.8923990726470947
+        },
+        "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+        },
+        "local": true
+    }
+}

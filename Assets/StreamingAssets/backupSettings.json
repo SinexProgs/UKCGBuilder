@@ -1,0 +1,44 @@
+{
+    "uncappedHeight": false,
+    "invertDragSelection": false,
+    "bigCrosshair": false,
+    "quality": 3,
+    "showDeathGrid": true,
+    "showPrefabMesh": true,
+    "jumpPadRender": 0,
+    "hoveredColor3D": {
+        "r": 1.0,
+        "g": 0.5,
+        "b": 0.0,
+        "a": 1.0
+    },
+    "selectColor3D": {
+        "r": 1.0,
+        "g": 0.0,
+        "b": 0.0,
+        "a": 1.0
+    },
+    "negSelectColor3D": {
+        "r": 0.0,
+        "g": 0.25,
+        "b": 1.0,
+        "a": 1.0
+    },
+    "ghostingColor3D": {
+        "r": 1.0,
+        "g": 0.8274999856948853,
+        "b": 0.0,
+        "a": 1.0
+    },
+    "errorColor3D": {
+        "r": 1.0,
+        "g": 0.0,
+        "b": 1.0,
+        "a": 1.0
+    },
+    "cameraSensetivity": 2.0,
+    "cameraSpeed": 4.0,
+    "cameraSprintSpeed": 20.0,
+    "fov": 80.0,
+    "orthoSize": 8.0
+}
