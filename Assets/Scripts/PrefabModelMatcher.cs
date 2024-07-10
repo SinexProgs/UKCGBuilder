@@ -14,7 +14,7 @@ public class PrefabModelMatcher : MonoBehaviour
     void Start()
     {
         SettingsManager.onSettingsLoaded.AddListener(UpdateModel);
-        Toolbar.instance.prefabFilterDropdown.onValueChanged.AddListener(UpdateModel);
+        Toolbar.onPrefabFilterChanged += UpdateModel;
         UpdateModel(SettingsManager.settings);
     }
 
@@ -40,9 +40,9 @@ public class PrefabModelMatcher : MonoBehaviour
         UpdateModel(settings, SettingsManager.values.prefabFilterFlag);
     }
     
-    public void UpdateModel(int mask)
+    public void UpdateModel(PrefabFilterFlag mask)
     {
-        UpdateModel(SettingsManager.settings, (PrefabFilterFlag)mask);
+        UpdateModel(SettingsManager.settings, mask);
     }
 }
 

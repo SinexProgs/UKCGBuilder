@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using SinexProgs.Helpers;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class Toolbar : MonoBehaviour
@@ -10,7 +11,7 @@ public class Toolbar : MonoBehaviour
     public Slider heightStepSlider;
     public Button heightStepMinus;
     public Button heightStepPlus;
-    public FlagsDropdown prefabFilterDropdown;
+    //public FlagsDropdown prefabFilterDropdown;
     public Toggle showHeightNumToggle;
     public Dropdown selectionDragDropdown;
     public Toggle[] modesToggles;
@@ -35,6 +36,8 @@ public class Toolbar : MonoBehaviour
 
     public static Toolbar instance;
 
+    public static UnityAction<PrefabFilterFlag> onPrefabFilterChanged;
+
     void Awake()
     {
         instance = this;
@@ -50,7 +53,7 @@ public class Toolbar : MonoBehaviour
         heightStepSlider.onValueChanged.AddListener(x => GetValues().heightStep = Mathf.RoundToInt(x));
         heightStepMinus.onClick.AddListener(() => heightStepSlider.value -= 1f);
         heightStepPlus.onClick.AddListener(() => heightStepSlider.value += 1f);
-        prefabFilterDropdown.onValueChanged.AddListener(x => GetValues().prefabFilterFlag = (PrefabFilterFlag)x);
+        //prefabFilterDropdown.onValueChanged.AddListener(x => GetValues().prefabFilterFlag = (PrefabFilterFlag)x);
         showHeightNumToggle.onValueChanged.AddListener(x => GetValues().showHeightNum = x);
         selectionDragDropdown.onValueChanged.AddListener(x => GetValues().selectionDrag = (SelectionDrag)x);
         for (int i = 0; i < modesToggles.Length; i++)
@@ -121,7 +124,8 @@ public class Toolbar : MonoBehaviour
         if (prevPrefabFilter != values.prefabFilterFlag)
         {
             prevPrefabFilter = values.prefabFilterFlag;
-            prefabFilterDropdown.value = (int)values.prefabFilterFlag;
+            onPrefabFilterChanged?.Invoke(values.prefabFilterFlag);
+            //prefabFilterDropdown.value = (int)values.prefabFilterFlag;
         }
         
         int curSelCells = ColumnData.AmountOfSubscribedForChanges;
@@ -153,7 +157,7 @@ public class Toolbar : MonoBehaviour
     public void UpdateData(EditorValuesContainer values)
     {
         heightStepSlider.value = values.heightStep;
-        prefabFilterDropdown.value = (int)values.prefabFilterFlag;
+        //prefabFilterDropdown.value = (int)values.prefabFilterFlag;
         showHeightNumToggle.isOn = values.showHeightNum;
         selectionDragDropdown.value = (int)values.selectionDrag;
         for (int i = 0; i < modesToggles.Length; i++)
