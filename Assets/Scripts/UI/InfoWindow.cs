@@ -7,13 +7,13 @@ public class InfoWindow : MonoBehaviour
 {
     public Button closeButton;
     [Space]
-    public KeyCode toggleKey;
+    public Hotkeys.Hotkey toggleKey;
 
     void Start()
     {
         gameObject.SetActive(false);
         closeButton.onClick.AddListener(Close);
-        if (toggleKey != KeyCode.None) HotkeyListener.AddHotkey(toggleKey, Toggle);
+        if (toggleKey != Hotkeys.Hotkey.None) HotkeyListener.AddHotkey(toggleKey, Toggle);
     }
 
     public void OpenURL(string url) => Application.OpenURL(url);

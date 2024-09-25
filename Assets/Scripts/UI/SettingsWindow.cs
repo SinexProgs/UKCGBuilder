@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 public class SettingsWindow : MonoBehaviour
 {
+    public TabSwitch tabSwitch;
     [Header("General Tab")]
     public Toggle uncappedHeightToggle;
     public FlagsDropdown UIScalingFlagsDropdown;
@@ -35,10 +36,20 @@ public class SettingsWindow : MonoBehaviour
     
     public void ResetAll()
     {
-        DialogWindow.instance.Show("Are you sure?",
-                                "<color=#ffcccb>All</color> settings will be reset to default!",
-                                new("<color=#ffcccb>Reset all</color>", SettingsManager.ResetAllSettings),
-                                new("Cancel", null));
+        if (tabSwitch.CurrentTab != 3)
+        {
+            DialogWindow.instance.Show("Are you sure?",
+                                    "<color=#ffcccb>All</color> settings will be reset to default!",
+                                    new("<color=#ffcccb>Reset all</color>", SettingsManager.ResetAllSettings),
+                                    new("Cancel", null));
+        }
+        else
+        {
+            DialogWindow.instance.Show("Are you sure?",
+                                    "<color=#ffcccb>All</color> controls will be reset to default!",
+                                    new("<color=#ffcccb>Reset all</color>", SettingsManager.ResetAllControls),
+                                    new("Cancel", null));
+        }
     }
     public void Cancel()
     {
@@ -49,6 +60,8 @@ public class SettingsWindow : MonoBehaviour
     {
         ApplyScale();
         SettingsManager.SaveSettings();
+        UIBindingLine.onBindsApply?.Invoke();
+        SettingsManager.SaveControls();
         gameObject.SetActive(false);
     }
 
@@ -130,10 +143,12 @@ public class SettingsWindow : MonoBehaviour
     {
         UpdateAllSettings(SettingsManager.settings);
         ViewportUI.instance.SetFocused(false, gameObject);
+        Hotkeys.MuteAllControls = true;
     }
     void OnDisable()
     {
         ViewportUI.instance.SetFocused(true, gameObject);
+        Hotkeys.MuteAllControls = false;
     }
 
     private bool prevFullscreen = true;

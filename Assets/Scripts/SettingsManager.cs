@@ -16,6 +16,7 @@ public class SettingsManager : MonoBehaviour
 
     public static UnityEvent<SettingsContainer> onSettingsLoaded = new UnityEvent<SettingsContainer>();
     public static UnityEvent<EditorValuesContainer> onValuesLoaded = new UnityEvent<EditorValuesContainer>();
+    public static UnityEvent onControlsLoaded = new UnityEvent();
 
     void Awake()
     {
@@ -24,6 +25,7 @@ public class SettingsManager : MonoBehaviour
         onSettingsLoaded.AddListener(UpdateShaderProperties);
         LoadSettings();
         LoadValues();
+        LoadControls();
     }
 
     // ???
@@ -62,6 +64,8 @@ public class SettingsManager : MonoBehaviour
     const string fileName = "settings.json";
     const string backupFileName = "backupSettings.json";
     const string valuesFileName = "editorValues.json";
+    const string controlsFileName = "controls.bin";
+    const string backupControlsFileName = "backupControls.bin";
 #if UNITY_WEBGL && !UNITY_EDITOR
     static string settingsFolderPath = Application.persistentDataPath;
 #else
@@ -70,6 +74,8 @@ public class SettingsManager : MonoBehaviour
     static string GetPath() => Path.Combine(settingsFolderPath, fileName);
     static string GetBackupPath() => Path.Combine(settingsFolderPath, backupFileName);
     static string GetValuesPath() => Path.Combine(settingsFolderPath, valuesFileName);
+    static string GetControlsPath() => Path.Combine(settingsFolderPath, controlsFileName);
+    static string GetBackupControlsPath() => Path.Combine(settingsFolderPath, backupControlsFileName);
 
     public static void LoadSettings()
     {
@@ -119,6 +125,28 @@ public class SettingsManager : MonoBehaviour
         onValuesLoaded.Invoke(values);
     }
 
+    public static void LoadControls()
+    {
+        string path = GetControlsPath();
+        if (!File.Exists(path))
+        {
+            Debug.Log("New controls created.");
+            SaveControls();
+        }
+        else
+        {
+            Hotkeys.Deserialize(File.ReadAllText(path));
+        }
+        onControlsLoaded.Invoke();
+    }
+    public static void SaveControls()
+    {
+        string path = GetControlsPath();
+        if (!Directory.Exists(settingsFolderPath))
+            Directory.CreateDirectory(settingsFolderPath);
+        File.WriteAllText(path, Hotkeys.Serialize());
+        onControlsLoaded.Invoke();
+    }
 
     public static void ResetAllSettings()
     {
@@ -135,10 +163,26 @@ public class SettingsManager : MonoBehaviour
         SaveSettings();
         onSettingsLoaded.Invoke(settings);
     }
+    public static void ResetAllControls()
+    {
+        Hotkeys.ResetAll();
+        string path = GetControlsPath();
+        string backupPath = GetBackupControlsPath();
+        if (File.Exists(path))
+        {
+            if (File.Exists(backupPath))
+                File.Delete(backupPath);
+
+            File.Copy(path, backupPath);
+        }
+        SaveControls();
+        UIBindingLine.onBindsSync?.Invoke();
+    }
     public static void RevertSettings()
     {
         prevSettings.CopyToOther(settings);
         onSettingsLoaded.Invoke(settings);
+        UIBindingLine.onBindsRevert?.Invoke();
     }
 
     public static void SetProperty(string property, object value, bool runSave = false)

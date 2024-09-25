@@ -32,7 +32,7 @@ public class TransformPatternWindow : MonoBehaviour
         
         closeButton.onClick.AddListener(Close);
         
-        HotkeyListener.AddHotkey(KeyCode.T, KeyCode.LeftControl, Toggle);
+        HotkeyListener.AddHotkey(Hotkeys.OpenTransformWindow, Toggle);
         
         //BigAxesNames.instance.SetShow(false, gameObject);
         gameObject.SetActive(false);

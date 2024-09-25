@@ -6,7 +6,7 @@ using UnityEngine.Events;
 
 public class HotkeyListener : MonoBehaviour
 {
-    public Dictionary<ListenedHotkey, UnityEvent> listenedHotkeys = new Dictionary<ListenedHotkey, UnityEvent>();
+    public Dictionary<Binding, UnityEvent> listenedHotkeys = new Dictionary<Binding, UnityEvent>();
 
     public static HotkeyListener instance;
     
@@ -17,7 +17,7 @@ public class HotkeyListener : MonoBehaviour
 
     void Update()
     {
-        if (Input.anyKeyDown)
+        if (Input.anyKeyDown && !Hotkeys.MuteAllControls)
         {
             foreach (var hotkey in listenedHotkeys)
             {
@@ -26,13 +26,11 @@ public class HotkeyListener : MonoBehaviour
         }
     }
 
-    public static void AddHotkey(KeyCode keyCode, UnityAction action) => AddHotkey(new ListenedHotkey(keyCode), action);
-    public static void AddHotkey(KeyCode key, KeyCode modKey, UnityAction action) => AddHotkey(new ListenedHotkey(key, modKey), action);
-    public static void AddHotkey(KeyCode key1, KeyCode key2, KeyCode key3, UnityAction action) => AddHotkey(new ListenedHotkey(key1, key2, key3), action);
-    public static void AddHotkey(ListenedHotkey hotkey, UnityAction action)
+    public static void AddHotkey(Hotkeys.Hotkey hotkey, UnityAction action) => AddHotkey(Hotkeys.GetHotkey(hotkey), action);
+    public static void AddHotkey(Binding bind, UnityAction action)
     {
         var h = instance;
-        if (h.listenedHotkeys.TryGetValue(hotkey, out UnityEvent e))
+        if (h.listenedHotkeys.TryGetValue(bind, out UnityEvent e))
         {
             e.AddListener(action);
         }
@@ -40,62 +38,24 @@ public class HotkeyListener : MonoBehaviour
         {
             UnityEvent newE = new UnityEvent();
             newE.AddListener(action);
-            h.listenedHotkeys.Add(hotkey, newE);
+            h.listenedHotkeys.Add(bind, newE);
         }
     }
 
-    public static void RemoveHotkey(KeyCode keyCode) => RemoveHotkey(new ListenedHotkey(keyCode));
-    public static void RemoveHotkey(KeyCode key, KeyCode modKey) => RemoveHotkey(new ListenedHotkey(key, modKey));
-    public static void RemoveHotkey(KeyCode key1, KeyCode key2, KeyCode key3) => RemoveHotkey(new ListenedHotkey(key1, key2, key3));
-    public static void RemoveHotkey(ListenedHotkey hotkey)
+    public static void RemoveHotkey(Hotkeys.Hotkey hotkey) => RemoveHotkey(Hotkeys.GetHotkey(hotkey));
+    public static void RemoveHotkey(Binding bind)
     {
-        instance.listenedHotkeys.Remove(hotkey);
+        instance.listenedHotkeys.Remove(bind);
     }
 
-    public static void RemoveListener(KeyCode keyCode, UnityAction action) =>
-        RemoveListener(new ListenedHotkey(keyCode), action);
-    public static void RemoveListener(KeyCode key, KeyCode modKey, UnityAction action) =>
-        RemoveListener(new ListenedHotkey(key, modKey), action);
-    public static void RemoveListener(KeyCode key1, KeyCode key2, KeyCode key3, UnityAction action) =>
-        RemoveListener(new ListenedHotkey(key1, key2, key3), action);
-    public static void RemoveListener(ListenedHotkey hotkey, UnityAction action)
+    public static void RemoveListener(Hotkeys.Hotkey hotkey, UnityAction action) =>
+        RemoveListener(Hotkeys.GetHotkey(hotkey), action);
+    public static void RemoveListener(Binding bind, UnityAction action)
     {
         var h = instance;
-        if (h.listenedHotkeys.TryGetValue(hotkey, out UnityEvent e))
+        if (h.listenedHotkeys.TryGetValue(bind, out UnityEvent e))
         {
             e.RemoveListener(action);
         }
-    }
-}
-
-public struct ListenedHotkey
-{
-    public KeyCode key1;
-    public KeyCode key2;
-    public KeyCode key3;
-
-    public ListenedHotkey(KeyCode key)
-    {
-        key1 = key;
-        key2 = KeyCode.None;
-        key3 = KeyCode.None;
-    }
-    public ListenedHotkey(KeyCode key, KeyCode modKey)
-    {
-        key1 = key;
-        key2 = modKey;
-        key3 = KeyCode.None;
-    }
-    public ListenedHotkey(KeyCode key1, KeyCode key2, KeyCode key3)
-    {
-        this.key1 = key1;
-        this.key2 = key2;
-        this.key3 = key3;
-    }
-
-    public bool IsDown()
-    {
-        return Input.GetKeyDown(key1) && (key2 == KeyCode.None || Input.GetKey(key2)) &&
-               (key3 == KeyCode.None || Input.GetKey(key3));
     }
 }

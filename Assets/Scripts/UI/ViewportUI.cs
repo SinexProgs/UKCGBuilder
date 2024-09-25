@@ -119,7 +119,7 @@ public class ViewportUI : MonoBehaviour
         }
 
         var selectedPrefab = PrefabModeWindow.instance.value;
-        if (Hotkeys.SelectPress)
+        if (Hotkeys.SelectPress.IsDown())
         {
             if (hit)
             {
@@ -149,7 +149,7 @@ public class ViewportUI : MonoBehaviour
             }
             dragging = true;
         }
-        else if (Hotkeys.SelectDrag)
+        else if (Hotkeys.SelectDrag.IsHeld())
         {
             if (hit && diffColumn)
             {
@@ -233,15 +233,15 @@ public class ViewportUI : MonoBehaviour
             }
             changesMade = true;
         }
-        if (Hotkeys.OpenEditCells && ColumnData.AmountOfSubscribedForChanges > 0)
+        if (Hotkeys.OpenEditCells.IsDown() && ColumnData.AmountOfSubscribedForChanges > 0)
         {
             CellData firstCell = PatternBuilder3D.instance.FindColumn(0, 0).cellData;
             if (hit) firstCell = PatternBuilder3D.instance.FindColumn(hitInfo.transform).cellData;
             else firstCell = ColumnData.FirstSelected.cellData;
             EditCellsWindow.instance.Open(firstCell.prefab, firstCell.height);
         }
-        if (Hotkeys.SelectAll) PatternBuilder3D.instance.SetAllSelected();
-        if (Hotkeys.DeselectAll) PatternBuilder3D.instance.SetAllUnselected();
+        if (Hotkeys.SelectAll.IsDown()) PatternBuilder3D.instance.SetAllSelected();
+        if (Hotkeys.DeselectAll.IsDown()) PatternBuilder3D.instance.SetAllUnselected();
         /*if (Input.GetKeyDown(KeyCode.V))
         {
             SettingsManager.values.prefabFilterFlag ^= PrefabFilterFlag.Hideous;

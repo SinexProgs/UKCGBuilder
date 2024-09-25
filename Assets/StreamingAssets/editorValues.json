@@ -4,7 +4,7 @@
     "selectionDrag": 0,
     "editorMode": 0,
     "prefabFilterFlag": 31,
-    "showHeightNum": true,
+    "showHeightNum": false,
     "alwaysShowAxes": false,
     "orthoView": false,
     "perspTransData": {

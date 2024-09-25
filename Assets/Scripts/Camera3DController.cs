@@ -164,11 +164,11 @@ public class Camera3DController : MonoBehaviour
         if (!allowControl) return;
         Vector3 movement = AdvancedHotkeys.CameraMovement;
         float movementSpeed = this.movementSpeed;
-        if (Hotkeys.Sprinting) movementSpeed = movementSprintSpeed;
+        if (Hotkeys.Sprinting.IsHeld()) movementSpeed = movementSprintSpeed;
         Vector3 finalMovement = Vector3.zero;
         if (orthoView)
         {
-            bool moveCenter = Hotkeys.MoveOrthoOrigin || moveOrtho;
+            bool moveCenter = Hotkeys.MoveOrthoOrigin.IsHeld() || moveOrtho;
             axisObject.gameObject.SetActive(moveCenter);
             if (moveCenter)
             {
@@ -204,8 +204,8 @@ public class Camera3DController : MonoBehaviour
         {
             finalMovement = transform.TransformDirection(movement) * movementSpeed;
         }
-        if (Hotkeys.ToggleOrtho) ToggleOrtho();
-        if (Hotkeys.ResetCurrentView) ResetCurrentView();
+        if (Hotkeys.ToggleOrtho.IsDown()) ToggleOrtho();
+        if (Hotkeys.ResetCurrentView.IsDown()) ResetCurrentView();
         /*if (!allowCameraClipping)
         {
             if (Physics.CheckSphere(transform.position + (finalMovement * Time.deltaTime), cameraHitboxRadius))
@@ -225,7 +225,7 @@ public class Camera3DController : MonoBehaviour
         }*/
         trans.Translate(finalMovement * Time.deltaTime, Space.World);
 
-        if (fullCaptureMode || Hotkeys.DragRotateCamera)
+        if (fullCaptureMode || Hotkeys.DragRotateCamera.IsHeld())
         {
             float xDel = Input.GetAxisRaw("Mouse X") * sensetivity;
             float yDel = -Input.GetAxisRaw("Mouse Y") * sensetivity;

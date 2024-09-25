@@ -45,23 +45,23 @@ public class SessionManager : MonoBehaviour
 
     void Update()
     {
-        if (Hotkeys.OpenPattern)
+        if (Hotkeys.OpenPattern.IsDown())
         {
             OpenPattern();
         }
-        if (Hotkeys.SavePattern)
+        if (Hotkeys.SavePattern.IsDown())
         {
             SavePattern();
         }
-        if (Hotkeys.CreateNew)
+        if (Hotkeys.CreateNew.IsDown())
         {
             CreateNew();
         }
-        if (Hotkeys.Undo)
+        if (Hotkeys.Undo.IsDown())
         {
             UndoSystem.Undo();
         }
-        if (Hotkeys.Redo)
+        if (Hotkeys.Redo.IsDown())
         {
             UndoSystem.Redo();
         }
@@ -69,7 +69,8 @@ public class SessionManager : MonoBehaviour
         if (view3D)
         {
             Camera3DController cam3D = Camera3DController.instance;
-            if ((cam3D.fullCaptureMode && (Hotkeys.DisableFullCapture || Hotkeys.ToggleFullCapture)) || (!cam3D.fullCaptureMode && Hotkeys.ToggleFullCapture) || (cam3D.fullCaptureMode && Cursor.lockState != CursorLockMode.Locked))
+            if ((cam3D.fullCaptureMode && (Hotkeys.DisableFullCapture.IsDown() || Hotkeys.ToggleFullCapture.IsDown())) ||
+                (!cam3D.fullCaptureMode && Hotkeys.ToggleFullCapture.IsDown()) || (cam3D.fullCaptureMode && Cursor.lockState != CursorLockMode.Locked))
             {
                 cam3D.fullCaptureMode.Invert();
             }

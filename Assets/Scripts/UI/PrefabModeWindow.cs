@@ -48,7 +48,7 @@ public class PrefabModeWindow : MonoBehaviour
 
     void Update()
     {
-        if (Hotkeys.CopyPrefabToCurrent && ColumnData.HoveredColumn)
+        if (Hotkeys.CopyPrefabToCurrent.IsDown() && ColumnData.HoveredColumn)
         {
             prefabDD.value = ColumnData.HoveredColumn.cellData.prefab.GetPrefabOrderNumber();
             value = ColumnData.HoveredColumn.cellData.prefab;
