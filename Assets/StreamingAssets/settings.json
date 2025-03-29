@@ -48,5 +48,6 @@
     "cameraSpeed": 4.0,
     "cameraSprintSpeed": 8.0,
     "fov": 80.0,
-    "orthoSize": 8.0
+    "orthoSize": 8.0,
+    "relativeYMovement": true
 }
