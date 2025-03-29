@@ -1,13 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public static class Hotkeys
+public class Hotkeys
 {
     public enum Hotkey
     {
@@ -100,7 +101,17 @@ public static class Hotkeys
 
     // Menu Keys
     public static Binding OpenHelp = new("Open Help", KeyCode.F1); // Down
-    
+
+    public Binding[] GetBindings()
+    {
+        FieldInfo[] fields = GetType().GetFields(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public);
+        Binding[] bindings = new Binding[fields.Length];
+        for (var i = 0; i < fields.Length; i++)
+        {
+            FieldInfo field = fields[i];
+            bindings[i] = (Binding)field.GetValue(this);
+        }
+    }
     
     public static Binding GetHotkey(Hotkey hotkey)
     {
