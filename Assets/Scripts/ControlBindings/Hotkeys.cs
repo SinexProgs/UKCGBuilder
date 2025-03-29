@@ -60,46 +60,46 @@ public static class Hotkeys
 
 
     // Editor General Keys
-    public static Binding CreateNew = new Binding(KeyCode.LeftControl, KeyCode.N); // Hold + Down
-    public static Binding OpenPattern = new Binding(KeyCode.LeftControl, KeyCode.O); // Hold + Down
-    public static Binding SavePattern = new Binding(KeyCode.LeftControl, KeyCode.S); // Hold + Down
+    public static Binding CreateNew   = new("Create New", KeyCode.LeftControl, KeyCode.N);   // Hold + Down
+    public static Binding OpenPattern = new("Open Pattern", KeyCode.LeftControl, KeyCode.O); // Hold + Down
+    public static Binding SavePattern = new("Save Pattern", KeyCode.LeftControl, KeyCode.S); // Hold + Down
 
-    public static Binding Undo = new Binding(KeyCode.LeftControl, KeyCode.Z); // Hold + Down
-    public static Binding Redo = new Binding(KeyCode.LeftControl, KeyCode.Y); // Hold + Down
+    public static Binding Undo = new("Undo", KeyCode.LeftControl, KeyCode.Z); // Hold + Down
+    public static Binding Redo = new("Redo", KeyCode.LeftControl, KeyCode.Y); // Hold + Down
 
     // Editor Viewport Keys
-    public static Binding SelectAll = new Binding(KeyCode.LeftControl, KeyCode.A); // Hold + Down
-    public static Binding DeselectAll = new Binding(KeyCode.LeftControl, KeyCode.D); // Hold + Down
-    public static Binding SelectPress = new Binding(KeyCode.Mouse0); // Down
-    public static Binding SelectDrag = new Binding(KeyCode.Mouse0); // Hold
-    public static Binding OpenEditCells = new Binding(KeyCode.Mouse1); // Down
-    public static Binding RaiseHeight = new Binding(KeyCode.UpArrow); // Down
-    public static Binding LowerHeight = new Binding(KeyCode.DownArrow); // Down
-    public static Binding IncreaseHeightStep = new Binding(KeyCode.RightBracket); // Down
-    public static Binding DecreaseHeightStep = new Binding(KeyCode.LeftBracket); // Down
-    public static Binding CopyPrefabToCurrent = new Binding(KeyCode.Mouse2); // Down
-    public static Binding OpenTransformWindow = new Binding(KeyCode.LeftControl, KeyCode.T); // Down
+    public static Binding SelectAll           = new("Select All", KeyCode.LeftControl, KeyCode.A);            // Hold + Down
+    public static Binding DeselectAll         = new("Deselect All", KeyCode.LeftControl, KeyCode.D);          // Hold + Down
+    public static Binding SelectPress         = new("Select Press", KeyCode.Mouse0);                          // Down
+    public static Binding SelectDrag          = new("Select Drag", KeyCode.Mouse0);                           // Hold
+    public static Binding OpenEditCells       = new("Open Edit Cells", KeyCode.Mouse1);                       // Down
+    public static Binding RaiseHeight         = new("Raise Height", KeyCode.UpArrow);                         // Down
+    public static Binding LowerHeight         = new("Lower Height", KeyCode.DownArrow);                       // Down
+    public static Binding IncreaseHeightStep  = new("Increase Height Step", KeyCode.RightBracket);            // Down
+    public static Binding DecreaseHeightStep  = new("Decrease Height Step", KeyCode.LeftBracket);             // Down
+    public static Binding CopyPrefabToCurrent = new("Copy Prefab To Current", KeyCode.Mouse2);                // Down
+    public static Binding OpenTransformWindow = new("Open Transform Window", KeyCode.LeftControl, KeyCode.T); // Down
 
-    public static Binding SwitchToHeightMode = new Binding(KeyCode.Alpha1); // Down
-    public static Binding SwitchToPrefabMode = new Binding(KeyCode.Alpha2); // Down
+    public static Binding SwitchToHeightMode = new("Switch To Height Mode", KeyCode.Alpha1); // Down
+    public static Binding SwitchToPrefabMode = new("Switch To Prefab Mode", KeyCode.Alpha2); // Down
 
     // 3D Camera Keys
-    public static Binding MoveForward = new Binding(KeyCode.W); // Hold
-    public static Binding MoveBackward = new Binding(KeyCode.S); // Hold
-    public static Binding MoveLeft = new Binding(KeyCode.A); // Hold
-    public static Binding MoveRight = new Binding(KeyCode.D); // Hold
-    public static Binding MoveUp = new Binding(KeyCode.Space); // Hold
-    public static Binding MoveDown = new Binding(KeyCode.C); // Hold
-    public static Binding Sprinting = new Binding(KeyCode.LeftShift); // Hold
-    public static Binding ToggleOrtho = new Binding(KeyCode.O); // Down
-    public static Binding MoveOrthoOrigin = new Binding(KeyCode.X); // Hold
-    public static Binding ResetCurrentView = new Binding(KeyCode.LeftControl, KeyCode.R); // Hold + Down
-    public static Binding DragRotateCamera = new Binding(KeyCode.Mouse2); // Hold
-    public static Binding ToggleFullCapture = new Binding(KeyCode.Q); // Down
-    public static Binding DisableFullCapture = new Binding(KeyCode.Escape); // Down
+    public static Binding MoveForward        = new("Move Forward", KeyCode.W);                            // Hold
+    public static Binding MoveBackward       = new("Move Backward", KeyCode.S);                           // Hold
+    public static Binding MoveLeft           = new("Move Left", KeyCode.A);                               // Hold
+    public static Binding MoveRight          = new("Move Right", KeyCode.D);                              // Hold
+    public static Binding MoveUp             = new("Move Up", KeyCode.Space);                             // Hold
+    public static Binding MoveDown           = new("Move Down", KeyCode.C);                               // Hold
+    public static Binding Sprinting          = new("Sprinting", KeyCode.LeftShift);                       // Hold
+    public static Binding ToggleOrtho        = new("Toggle Ortho", KeyCode.O);                            // Down
+    public static Binding MoveOrthoOrigin    = new("Move Ortho Origin", KeyCode.X);                       // Hold
+    public static Binding ResetCurrentView   = new("Reset Current View", KeyCode.LeftControl, KeyCode.R); // Hold + Down
+    public static Binding DragRotateCamera   = new("Drag Rotate Camera", KeyCode.Mouse2);                 // Hold
+    public static Binding ToggleFullCapture  = new("Toggle Full Capture", KeyCode.Q);                     // Down
+    public static Binding DisableFullCapture = new("Disable Full Capture", KeyCode.Escape);               // Down
 
     // Menu Keys
-    public static Binding OpenHelp = new Binding(KeyCode.F1); // Down
+    public static Binding OpenHelp = new("Open Help", KeyCode.F1); // Down
     
     
     public static Binding GetHotkey(Hotkey hotkey)
