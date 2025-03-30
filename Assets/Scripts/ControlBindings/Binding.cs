@@ -9,7 +9,7 @@ public class Binding
     [NonSerialized] public string name;
     public Keys keys;
 
-    public readonly Keys origKeys;
+    [NonSerialized] public readonly Keys origKeys;
     
     public Binding(string name, KeyCode key)
     {
