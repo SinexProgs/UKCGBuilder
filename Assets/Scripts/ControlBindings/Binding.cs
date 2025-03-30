@@ -6,16 +6,16 @@ using static InputUtils;
 [Serializable]
 public class Binding
 {
-    public string name;
-    public Keys   keys;
+    [NonSerialized] public string name;
+    public Keys keys;
 
     public readonly Keys origKeys;
     
     public Binding(string name, KeyCode key)
     {
         this.name = name;
-        keys = new Keys(key);
-        origKeys = keys;
+        keys      = new Keys(key);
+        origKeys  = keys;
     }
     public Binding(string name, KeyCode key1, KeyCode key2)
     {

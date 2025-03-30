@@ -8,7 +8,7 @@
     "fullscreen": false,
     "bigCrosshair": true,
     "uiScalingMode": 1,
-    "uiScalingFactor": 2.0,
+    "uiScalingFactor": 1.0,
     "quality": 3,
     "showDeathGrid": true,
     "showPrefabMesh": true,

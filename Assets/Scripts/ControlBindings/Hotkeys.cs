@@ -111,6 +111,7 @@ public class Hotkeys
             FieldInfo field = fields[i];
             bindings[i] = (Binding)field.GetValue(this);
         }
+        return bindings;
     }
     
     public static Binding GetHotkey(Hotkey hotkey)

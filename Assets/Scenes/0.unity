@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.008421235, g: 0.007768914, b: 0.008421235, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -9193,6 +9192,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -13296,7 +13296,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 388, y: 48}
+  m_SizeDelta: {x: 405, y: 48}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &429852640
 MonoBehaviour:
@@ -13665,7 +13665,6 @@ GameObject:
   - component: {fileID: 443424847}
   - component: {fileID: 443424850}
   - component: {fileID: 443424849}
-  - component: {fileID: 443424848}
   m_Layer: 5
   m_Name: KeyName
   m_TagString: Untagged
@@ -13693,22 +13692,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0.5}
---- !u!114 &443424848
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 443424846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abe02588cca16964c8571b21eefea5d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  text: 3D Camera's movement speed when "Shift" isn't pressed.
-  tooltipPositioningType: 1
-  offset: {x: 0, y: 0, z: 0}
-  delayField: 0.5
 --- !u!114 &443424849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19695,15 +19678,15 @@ MonoBehaviour:
     hotkey: 24
   - name: Sprinting
     hotkey: 25
-  - name: Toggle Ortho
+  - name: Toggle Camera Projection
     hotkey: 26
-  - name: Move Ortho Origin
+  - name: Move Orthographic Origin
     hotkey: 27
-  - name: Reset Current View
+  - name: Reset Current Camera View
     hotkey: 28
   - name: Drag Rotate Camera
     hotkey: 29
-  - name: Toggle Full Capture
+  - name: Toggle Camera Control Mode
     hotkey: 30
   - name: Disable Full Capture
     hotkey: 31
@@ -26098,7 +26081,6 @@ GameObject:
   - component: {fileID: 752834001}
   - component: {fileID: 752834004}
   - component: {fileID: 752834003}
-  - component: {fileID: 752834002}
   m_Layer: 5
   m_Name: KeyName
   m_TagString: Untagged
@@ -26126,22 +26108,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0.5}
---- !u!114 &752834002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 752834000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abe02588cca16964c8571b21eefea5d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  text: 3D Camera's movement speed when "Shift" isn't pressed.
-  tooltipPositioningType: 1
-  offset: {x: 0, y: 0, z: 0}
-  delayField: 0.5
 --- !u!114 &752834003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33265,6 +33231,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
   m_SortingOrder: 30002
@@ -42399,7 +42366,6 @@ GameObject:
   - component: {fileID: 1271998158}
   - component: {fileID: 1271998161}
   - component: {fileID: 1271998160}
-  - component: {fileID: 1271998159}
   m_Layer: 5
   m_Name: KeyName
   m_TagString: Untagged
@@ -42427,22 +42393,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0.5}
---- !u!114 &1271998159
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1271998157}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abe02588cca16964c8571b21eefea5d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  text: 3D Camera's movement speed when "Shift" isn't pressed.
-  tooltipPositioningType: 1
-  offset: {x: 0, y: 0, z: 0}
-  delayField: 0.5
 --- !u!114 &1271998160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42718,6 +42668,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
   m_SortingOrder: 1
@@ -48053,6 +48004,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
   m_SortingOrder: 30001
@@ -67421,6 +67373,7 @@ Canvas:
   m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
   m_SortingOrder: -2
@@ -68105,6 +68058,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
