@@ -46,7 +46,7 @@ using System.Collections.Generic;
 namespace UnityEngine.UI.Extensions
 {
     [AddComponentMenu("UI/Effects/Extensions/Mono Spacing")]
-#if UNITY_2022_1_OR_NEWER
+#if FALSE // I don't want to replace legacy Text with TMP (lazy)
     [RequireComponent(typeof(TMPro.TMP_Text))]
 #else
     [RequireComponent(typeof(Text))]
@@ -62,7 +62,7 @@ namespace UnityEngine.UI.Extensions
         public bool UseHalfCharWidth = false;
 
         private RectTransform rectTransform;
-#if UNITY_2022_1_OR_NEWER
+#if FALSE // I don't want to replace legacy Text with TMP (lazy)
         private TMPro.TMP_Text text;
 #else
         private Text text;
@@ -72,7 +72,7 @@ namespace UnityEngine.UI.Extensions
 
         protected override void Awake()
         {
-#if UNITY_2022_1_OR_NEWER
+#if FALSE // I don't want to replace legacy Text with TMP (lazy)
             text = GetComponent<TMPro.TMP_Text>();
 #else
             text = GetComponent<Text>();
@@ -117,7 +117,7 @@ namespace UnityEngine.UI.Extensions
 			float    alignmentFactor = 0;
 			int      glyphIdx        = 0;
 
-#if UNITY_2022_1_OR_NEWER
+#if FALSE // I don't want to replace legacy Text with TMP (lazy)
             switch (text.alignment)
 			{
                 case TMPro.TextAlignmentOptions.BottomLeft:

@@ -81,7 +81,7 @@ namespace UnityEngine.UI.Extensions
             List<UIVertex> verts = new List<UIVertex>();
             vh.GetUIVertexStream(verts);
 
-#if UNITY_2022_1_OR_NEWER
+#if FALSE // I don't want to replace legacy Text with TMP (lazy)
             var text = GetComponent<TMPro.TMP_Text>();
 #else
             var text = GetComponent<Text>();
@@ -98,7 +98,7 @@ namespace UnityEngine.UI.Extensions
 			float    alignmentFactor = 0;
 			int      glyphIdx        = 0;
 
-#if UNITY_2022_1_OR_NEWER
+#if FALSE // I don't want to replace legacy Text with TMP (lazy)
             switch (text.alignment)
             {
                 case TMPro.TextAlignmentOptions.BottomLeft:

@@ -1,10 +1,18 @@
 {
     "uncappedHeight": false,
     "invertDragSelection": false,
-    "bigCrosshair": false,
+    "resolution": {
+        "x": 1920,
+        "y": 1080
+    },
+    "fullscreen": false,
+    "bigCrosshair": true,
+    "uiScalingMode": 1,
+    "uiScalingFactor": 1.0,
     "quality": 3,
     "showDeathGrid": true,
     "showPrefabMesh": true,
+    "columnHeightColor": false,
     "jumpPadRender": 0,
     "hoveredColor3D": {
         "r": 1.0,
@@ -38,7 +46,8 @@
     },
     "cameraSensetivity": 2.0,
     "cameraSpeed": 4.0,
-    "cameraSprintSpeed": 20.0,
+    "cameraSprintSpeed": 8.0,
     "fov": 80.0,
-    "orthoSize": 8.0
+    "orthoSize": 8.0,
+    "relativeYMovement": true
 }
