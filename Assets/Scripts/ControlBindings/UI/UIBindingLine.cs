@@ -16,6 +16,8 @@ public class UIBindingLine : MonoBehaviour
     private Binding bind;
     private Keys currentKeys;
     private int editingKey;
+
+    private int pressFrame;
     
     public static UnityAction onBindsRevert;
     public static UnityAction onBindsApply;
@@ -42,6 +44,7 @@ public class UIBindingLine : MonoBehaviour
 
     void KeyButtonPressed(int num)
     {
+        pressFrame = Time.frameCount;
         if (listeningLine != this)
         {
             if (listeningLine)
@@ -166,16 +169,17 @@ public class UIBindingLine : MonoBehaviour
 
         if (listeningLine != this)
         {
-            key1Button.label.text = currentKeys.key1.ToKeyName();
-            key2Button.label.text = currentKeys.key2.ToKeyName();
-            key3Button.label.text = currentKeys.key3.ToKeyName();
+            key1Button.label.text = currentKeys.key1.ToKeyName(true);
+            key2Button.label.text = currentKeys.key2.ToKeyName(true);
+            key3Button.label.text = currentKeys.key3.ToKeyName(true);
         }
         else
         {
-            key1Button.label.text = editingKey == 1 ? listeningText : currentKeys.key1.ToKeyName();
-            key2Button.label.text = editingKey == 2 ? listeningText : currentKeys.key2.ToKeyName();
-            key3Button.label.text = editingKey == 3 ? listeningText : currentKeys.key3.ToKeyName();
+            key1Button.label.text = editingKey == 1 ? listeningText : currentKeys.key1.ToKeyName(true);
+            key2Button.label.text = editingKey == 2 ? listeningText : currentKeys.key2.ToKeyName(true);
+            key3Button.label.text = editingKey == 3 ? listeningText : currentKeys.key3.ToKeyName(true);
         }
+        resetButton.gameObject.SetActive(currentKeys != bind.origKeys);
     }
 
     void Update()
@@ -197,7 +201,7 @@ public class UIBindingLine : MonoBehaviour
                 }
             }
             var editingKeyCode = GetKey(editingKey - 1);
-            if (editingKeyCode != KeyCode.None && Input.GetKeyUp(editingKeyCode))
+            if (Time.frameCount != pressFrame && editingKeyCode != KeyCode.None && Input.GetKeyUp(editingKeyCode))
             {
                 listeningLine = null;
                 UpdateButtons();

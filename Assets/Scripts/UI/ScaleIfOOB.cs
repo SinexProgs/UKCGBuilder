@@ -7,19 +7,19 @@ using UnityEngine;
 public class ScaleIfOOB : MonoBehaviour
 {
     public RectTransform panel;
-    public bool ignoreStartScale = true;
+    public RectTransform parent;
+    public bool          ignoreStartScale = true;
 
-    private RectTransform parent;
     private Vector2 startSize = Vector2.one;
 
     void OnValidate()
     {
-        if (!panel) panel = (RectTransform)transform;
+        if (!panel) panel   = (RectTransform)transform;
+        if (!parent) parent = (RectTransform)panel.parent;
     }
 
     void Awake()
     {
-        parent = (RectTransform)panel.parent;
         if (!ignoreStartScale)
             startSize = panel.localScale;
     }
@@ -35,7 +35,7 @@ public class ScaleIfOOB : MonoBehaviour
             float yMinEx = (panelRect.size.y - (parentRect.yMin - panelRect.yMin) * 2f) / panelRect.size.y;
             float xMaxEx = (panelRect.size.x - (panelRect.xMax - parentRect.xMax) * 2f) / panelRect.size.x;
             float yMaxEx = (panelRect.size.y - (panelRect.yMax - parentRect.yMax) * 2f) / panelRect.size.y;
-            float maxEx = UsefulFunctions.Min(xMinEx, yMinEx, xMaxEx, yMaxEx);
+            float maxEx  = UsefulFunctions.Min(xMinEx, yMinEx, xMaxEx, yMaxEx);
             panel.localScale *= maxEx;
         }
     }

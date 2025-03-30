@@ -6,14 +6,14 @@
         "y": 1080
     },
     "fullscreen": false,
-    "bigCrosshair": true,
+    "bigCrosshair": false,
     "uiScalingMode": 1,
     "uiScalingFactor": 1.0,
     "quality": 3,
     "showDeathGrid": true,
     "showPrefabMesh": true,
     "columnHeightColor": false,
-    "jumpPadRender": 0,
+    "jumpPadRender": 3,
     "hoveredColor3D": {
         "r": 1.0,
         "g": 0.5,
