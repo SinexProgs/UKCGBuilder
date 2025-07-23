@@ -37,12 +37,6 @@ public class SessionManager : MonoBehaviour
         Application.wantsToQuit -= AllowToCloseApp;
     }
 
-    void Start()
-    {
-        if (Application.isMobilePlatform)
-            DialogWindow.instance.Show("Mobile Warning", "UKCGBuilder doesn't support mobile devices. The program will be barely usable.", new DialogWindowButton("Continue", null, true));
-    }
-
     void Update()
     {
         if (Hotkeys.OpenPattern.IsDown())
@@ -96,13 +90,6 @@ public class SessionManager : MonoBehaviour
             patternModified = true;
     }
 
-    public void UnsavedQuitDialog(UnityAction saveAction, UnityAction dontSaveAction)
-    {
-        var btn1 = new DialogWindowButton("Save", saveAction);
-        var btn2 = new DialogWindowButton("Don't Save", dontSaveAction);
-        var btn3 = new DialogWindowButton("Cancel", null);
-        DialogWindow.instance.Show("Unsaved changes", "You have made changes. Do you want to save them before proceeding?", btn1, btn2, btn3);
-    }
     public void UnsavedQuitDialog(UnityAction continueAction)
     {
         var btn1 = new DialogWindowButton("Save", SaveAndContinue);
@@ -231,7 +218,7 @@ public class SessionManager : MonoBehaviour
     public bool SaveAsPattern()
     {
         if (!patternOpened) return false;
-        string fileName = patternHasSave ? lastFileName : (DateTime.Now.ToString($"dd-MM-yyyy_HH.mm.ss") + ".cgp");
+        string fileName = patternHasSave ? lastFileName : ("pattern_" + DateTime.Now.ToString($"dd-MM-yyyy_HH-mm-ss") + ".cgp");
         string prevPath = patternHasSave ? lastPath : "";
         var path = StandaloneFileBrowser.SaveFilePanel("Save Cyber Grind Pattern", prevPath, fileName, "cgp");
         if (!string.IsNullOrEmpty(path))
@@ -246,6 +233,35 @@ public class SessionManager : MonoBehaviour
         return false;
     }
 #else
+    [DllImport("__Internal")]
+    private static extern void InitializeEditor(string gameObjectName, string methodName);
+    [DllImport("__Internal")]
+    private static extern void SetUnsavedChangesState(bool state);
+
+    void Start()
+    {
+        InitializeEditor(gameObject.name, nameof(WebGLTryToExit));
+        if (Application.isMobilePlatform)
+            DialogWindow.instance.Show("Mobile Warning", "UKCGBuilder doesn't support mobile devices. The program will be barely usable.", new DialogWindowButton("Continue", null, true));
+    }
+
+    private bool prevHasUnsavedChanges = false;
+    void LateUpdate()
+    {
+        bool hasUnsavedChanges = patternOpened && patternModified;
+        if (hasUnsavedChanges != prevHasUnsavedChanges)
+        {
+            prevHasUnsavedChanges = hasUnsavedChanges;
+            SetUnsavedChangesState(hasUnsavedChanges);
+        }
+    }
+
+    public void WebGLTryToExit()
+    {
+        SettingsManager.SaveValues();
+        AllowToCloseApp();
+    }
+
     public void WebGLLoadFile(string url)
     {
         StartCoroutine(PatternIOFunctionsWebGL.LoadPattern(currentPattern, url, WebGLSetOpenLoadingState, OnLoaded));
@@ -285,7 +301,7 @@ public class SessionManager : MonoBehaviour
     public bool SaveAsPattern()
     {
         if (!patternOpened) return false;
-        string fileName = patternHasSave ? lastFileName : "newpattern.cgp";
+        string fileName = patternHasSave ? lastFileName : ("pattern_" + DateTime.Now.ToString($"dd-MM-yyyy_HH-mm-ss") + ".cgp");
         PatternIOFunctionsWebGL.SavePattern(currentPattern, gameObject, nameof(WebGLFileSaved), fileName);
         return false;
     }

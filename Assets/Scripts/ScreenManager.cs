@@ -9,6 +9,9 @@ public class ScreenManager : MonoBehaviour
     public GameObject fullScreenButtons;
     public GameObject windowedButtons;
     public GameObject minimizeButton;
+    public GameObject webGLButtons;
+    public GameObject webGLEnterFullscreenButton;
+    public GameObject webGLExitFullscreenButton;
 
     void Start()
     {
@@ -16,8 +19,12 @@ public class ScreenManager : MonoBehaviour
         fullScreenButtons.SetActive(false);
         windowedButtons.SetActive(false);
         minimizeButton.SetActive(false);
-        gameObject.SetActive(false);
+        
+        webGLButtons.SetActive(true);
         #else
+        webGLButtons.SetActive(false);
+        webGLEnterFullscreenButton.SetActive(false);
+        webGLExitFullscreenButton.SetActive(false);
         SettingsManager.onSettingsLoaded.AddListener(UpdateState);
         UpdateState();
         #endif
@@ -38,8 +45,13 @@ public class ScreenManager : MonoBehaviour
     private void SyncButtons() => SyncButtons(Screen.fullScreen);
     private void SyncButtons(bool fullscreen)
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        webGLEnterFullscreenButton.SetActive(!fullscreen);
+        webGLExitFullscreenButton.SetActive(fullscreen);
+#else
         fullScreenButtons.SetActive(fullscreen);
         windowedButtons.SetActive(!fullscreen);
+#endif
     }
     public void UpdateState(SettingsContainer settings)
     {
@@ -55,13 +67,28 @@ public class ScreenManager : MonoBehaviour
     }
 	
 	public void SetFullscreen(bool full)
-	{
-		var settings = SettingsManager.settings;
-		settings.fullscreen = full;
-        UpdateState(settings);
-	}
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        SetFullscreenWebGL(full);
+#else
+        SetFullscreenDesktop(full);
+#endif
+    }
 
-    #if PLATFORM_STANDALONE_WIN
+    private void SetFullscreenDesktop(bool full)
+    {
+        var settings = SettingsManager.settings;
+        settings.fullscreen = full;
+        UpdateState(settings);
+    }
+    
+    
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [DllImport("__Internal")]
+    private static extern void SetFullscreenWebGL(bool fullscreen);
+#endif
+
+#if PLATFORM_STANDALONE_WIN
     [DllImport("user32.dll")]
     private static extern bool ShowWindow(IntPtr hwnd, int nCmdShow);
     [DllImport("user32.dll")]
