@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using HotkeyEnum;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ContextMenuCatalog : MonoBehaviour
+public class ContextMenuCatalog : MonoBehaviour, IPointerEnterHandler
 {
     public Button button;
     public List<ContextMenuItemData> itemDatas = new List<ContextMenuItemData>();
@@ -44,5 +45,15 @@ public class ContextMenuCatalog : MonoBehaviour
     public Vector2 GetMenuPosition()
     {
         return (Vector2)rectTransform.position + offset;
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        var contextMenu = ContextMenu.instance;
+        if (contextMenu.gameObject.activeSelf)
+        {
+            contextMenu.Close();
+            contextMenu.OpenMenuCatalog(this);
+        }
     }
 }

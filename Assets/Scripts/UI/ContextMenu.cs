@@ -53,16 +53,20 @@ public class ContextMenu : MonoBehaviour, IPointerExitHandler, IPointerEnterHand
     public void Trigger(ContextMenuCatalog menuCatalog)
     {
         if (prevMenuCatalog && menuCatalog == prevMenuCatalog && gameObject.activeSelf)
-        {
             Close();
-        }
         else
-        {
-            prevMenuCatalog = menuCatalog;
-            rectTransform.position = menuCatalog.GetMenuPosition();
+            OpenMenuCatalog(menuCatalog);
+    }
+
+    public void OpenMenuCatalog(ContextMenuCatalog menuCatalog)
+    {
+        rectTransform.position = menuCatalog.GetMenuPosition();
+        
+        if (prevMenuCatalog != menuCatalog)
             GenerateMenu(menuCatalog);
-            Open();
-        }
+        
+        Open();
+        prevMenuCatalog = menuCatalog;
     }
 
     void GenerateMenu(ContextMenuCatalog menuCatalog)
