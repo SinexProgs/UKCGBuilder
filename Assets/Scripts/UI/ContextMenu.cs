@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using HotkeyEnum;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class ContextMenu : MonoBehaviour, IPointerExitHandler, IPointerEnterHandler
@@ -112,7 +114,7 @@ public class ContextMenuItemData
     public string name;
     public Sprite icon;
     public float iconSize = 16f;
-    public string hotkey;
+    public Hotkey hotkey;
     public bool header;
     public GetInteractable getInteractable = new GetInteractable();
     public bool invertInteractable = false;

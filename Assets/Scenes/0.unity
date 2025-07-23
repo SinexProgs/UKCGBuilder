@@ -18541,7 +18541,7 @@ MonoBehaviour:
   - name: Always show axes
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -18581,7 +18581,7 @@ MonoBehaviour:
   - name: Camera
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 1
     getInteractable:
       _target: {fileID: 0}
@@ -18609,7 +18609,7 @@ MonoBehaviour:
   - name: Reset position
     icon: {fileID: 21300000, guid: f8ccb445cb4f6044e97d9f5594f7be14, type: 3}
     iconSize: 16
-    hotkey: Ctrl+R
+    hotkey: 28
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -18649,7 +18649,7 @@ MonoBehaviour:
   - name: Toggle orthographic
     icon: {fileID: 21300000, guid: 1d1345c5607148a4eae48944ecc571db, type: 3}
     iconSize: 16
-    hotkey: O
+    hotkey: 26
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -18689,7 +18689,7 @@ MonoBehaviour:
   - name: Toggle ortho origin move
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: X
+    hotkey: 27
     header: 0
     getInteractable:
       _target: {fileID: 963194229}
@@ -18729,7 +18729,7 @@ MonoBehaviour:
   - name: Reset ortho origin
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 963194229}
@@ -18769,7 +18769,7 @@ MonoBehaviour:
   - name: Prefabs Visibility
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 1
     getInteractable:
       _target: {fileID: 0}
@@ -18797,7 +18797,7 @@ MonoBehaviour:
   - name: Melee
     icon: {fileID: 21300000, guid: 002d8f115ed93b949979aa0cc2e5eb65, type: 3}
     iconSize: 21
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -18844,7 +18844,7 @@ MonoBehaviour:
   - name: Projectile
     icon: {fileID: 21300000, guid: 3d810641297de5b4886ebc0bdb717d36, type: 3}
     iconSize: 21
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -18891,7 +18891,7 @@ MonoBehaviour:
   - name: Jump Pad
     icon: {fileID: 21300000, guid: 70afcffa5cff6834a93583bb2b44361b, type: 3}
     iconSize: 21
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -18938,7 +18938,7 @@ MonoBehaviour:
   - name: Stairs
     icon: {fileID: 21300000, guid: ba0cc25b7cb97da4f825cb7d38f0416b, type: 3}
     iconSize: 21
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -18985,7 +18985,7 @@ MonoBehaviour:
   - name: Hideous Mass
     icon: {fileID: 21300000, guid: 0d7320adffa0b9c4c813cf2ee4b79ac8, type: 3}
     iconSize: 21
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -31623,7 +31623,7 @@ MonoBehaviour:
   - name: Hotkeys
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -31663,7 +31663,7 @@ MonoBehaviour:
   - name: CG Info
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -31703,7 +31703,7 @@ MonoBehaviour:
   - name: ULTRAKILL on Steam
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -31743,7 +31743,7 @@ MonoBehaviour:
   - name: Launch ULTRAKILL
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -31783,7 +31783,7 @@ MonoBehaviour:
   - name: Random Cat Pic
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -31823,7 +31823,7 @@ MonoBehaviour:
   - name: About CGBuilder
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: F1
+    hotkey: 32
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -35095,7 +35095,7 @@ MonoBehaviour:
   - name: New Pattern
     icon: {fileID: 21300000, guid: f6ad0e1ac524c4545a30d927fbd4a330, type: 3}
     iconSize: 16
-    hotkey: Ctrl+N
+    hotkey: 1
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -35135,7 +35135,7 @@ MonoBehaviour:
   - name: Open Pattern
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: Ctrl+O
+    hotkey: 2
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -35175,7 +35175,7 @@ MonoBehaviour:
   - name: Save Pattern
     icon: {fileID: 21300000, guid: 882aa80a279a4c943a593d3a87f03ac9, type: 3}
     iconSize: 16
-    hotkey: Ctrl+S
+    hotkey: 3
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -35215,7 +35215,7 @@ MonoBehaviour:
   - name: Save Pattern As
     icon: {fileID: 21300000, guid: 0183c37041c3716488f47ff58bd4134e, type: 3}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -35255,7 +35255,7 @@ MonoBehaviour:
   - name: Close Pattern
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -35295,7 +35295,7 @@ MonoBehaviour:
   - name: Quit
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: Alt+F4
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -36587,7 +36587,7 @@ MonoBehaviour:
   - name: Cleanup stairs
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -36627,7 +36627,7 @@ MonoBehaviour:
   - name: Stair Creator
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -36667,7 +36667,7 @@ MonoBehaviour:
   - name: Transform pattern
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: Ctrl+T
+    hotkey: 16
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -36707,7 +36707,7 @@ MonoBehaviour:
   - name: Screenshot Utility
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -41019,6 +41019,7 @@ GameObject:
   - component: {fileID: 1231595617}
   - component: {fileID: 1231595616}
   - component: {fileID: 1231595615}
+  - component: {fileID: 1231595618}
   m_Layer: 5
   m_Name: SprintSpeedText
   m_TagString: Untagged
@@ -41058,7 +41059,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abe02588cca16964c8571b21eefea5d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: 3D Camera's movement speed when "Shift" is pressed.
+  text: 3D Camera's movement speed when "{0}" is pressed.
   tooltipPositioningType: 1
   offset: {x: 0, y: 0, z: 0}
   delayField: 0.5
@@ -41104,6 +41105,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1231595613}
   m_CullTransparentMesh: 1
+--- !u!114 &1231595618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1231595613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66e660365ab44a23a70e55f67fca8f0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tooltipTrigger: {fileID: 1231595615}
+  hotkey: 25
 --- !u!1 &1232033927
 GameObject:
   m_ObjectHideFlags: 0
@@ -51552,7 +51567,7 @@ MonoBehaviour:
   - name: Selection Modes
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 1
     getInteractable:
       _target: {fileID: 0}
@@ -51580,7 +51595,7 @@ MonoBehaviour:
   - name: Brush
     icon: {fileID: 21300000, guid: fa20ee63596122d4082093ad5c735554, type: 3}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -51634,7 +51649,7 @@ MonoBehaviour:
   - name: Invert Brush
     icon: {fileID: 21300000, guid: 26b06c8d10d429b4fa2a262b97696b8c, type: 3}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -51688,7 +51703,7 @@ MonoBehaviour:
   - name: Fill Rect
     icon: {fileID: 21300000, guid: 1b51d13c9796cdc41bdd1d92f828c5fa, type: 3}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -51742,7 +51757,7 @@ MonoBehaviour:
   - name: Outline Rect
     icon: {fileID: 21300000, guid: 805fa8aca12623a4a80c09ae91b33720, type: 3}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -51796,7 +51811,7 @@ MonoBehaviour:
   - name: Fill Circle
     icon: {fileID: 21300000, guid: dad4f008716f11b48823a878a9c48bf6, type: 3}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -51850,7 +51865,7 @@ MonoBehaviour:
   - name: Outline Circle
     icon: {fileID: 21300000, guid: 4615d20cc7d0b804db7f83ad38ae575e, type: 3}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -51904,7 +51919,7 @@ MonoBehaviour:
   - name: Line
     icon: {fileID: 21300000, guid: 818da74c0930c644b8032697892eff41, type: 3}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -51958,7 +51973,7 @@ MonoBehaviour:
   - name: Magic Wand
     icon: {fileID: 21300000, guid: 096f9993f01d52040b7f23865672f882, type: 3}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -52012,7 +52027,7 @@ MonoBehaviour:
   - name: Select All
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: Ctrl+A
+    hotkey: 6
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -52059,7 +52074,7 @@ MonoBehaviour:
   - name: Deselect All
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: Ctrl+D
+    hotkey: 7
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -52106,7 +52121,7 @@ MonoBehaviour:
   - name: Invert Selection
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
@@ -52153,7 +52168,7 @@ MonoBehaviour:
   - name: Save Selection
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 536376520}
@@ -52193,7 +52208,7 @@ MonoBehaviour:
   - name: Load Selection
     icon: {fileID: 0}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 536376520}
@@ -62296,6 +62311,7 @@ GameObject:
   - component: {fileID: 1957068585}
   - component: {fileID: 1957068584}
   - component: {fileID: 1957068586}
+  - component: {fileID: 1957068587}
   m_Layer: 5
   m_Name: HeightStepText
   m_TagString: Untagged
@@ -62381,12 +62397,26 @@ MonoBehaviour:
     the mouse wheel or pressing the up/down arrow. (Sorry, I really don''t know how
     to put it)
 
-    "[" to decrease
+    "{0}" to decrease
 
-    "]" to increase'
+    "{1}" to increase'
   tooltipPositioningType: 1
   offset: {x: 0, y: 0, z: 0}
   delayField: 0.5
+--- !u!114 &1957068587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1957068581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df59f520c87b4b24bc30bb96c0e6c687, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tooltipTrigger: {fileID: 1957068586}
+  hotkeys: 0e0000000d000000
 --- !u!1 &1958829410
 GameObject:
   m_ObjectHideFlags: 0
@@ -63101,7 +63131,7 @@ MonoBehaviour:
   - name: Undo
     icon: {fileID: 21300000, guid: 5e268496587e7db43aa9e35a78ae1180, type: 3}
     iconSize: 16
-    hotkey: Ctrl+Z
+    hotkey: 4
     header: 0
     getInteractable:
       _target: {fileID: 536376520}
@@ -63141,7 +63171,7 @@ MonoBehaviour:
   - name: Redo
     icon: {fileID: 21300000, guid: 5ff866d605e7c484b97f7a51a8a04761, type: 3}
     iconSize: 16
-    hotkey: Ctrl+Y
+    hotkey: 5
     header: 0
     getInteractable:
       _target: {fileID: 536376520}
@@ -63181,7 +63211,7 @@ MonoBehaviour:
   - name: Preferences
     icon: {fileID: 21300000, guid: fff87e096bf70a949a8f1b397013ea6d, type: 3}
     iconSize: 16
-    hotkey: 
+    hotkey: 0
     header: 0
     getInteractable:
       _target: {fileID: 0}
