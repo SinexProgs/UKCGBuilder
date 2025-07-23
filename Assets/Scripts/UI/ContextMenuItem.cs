@@ -1,6 +1,7 @@
 using SinexProgs.Helpers.Color;
 using System.Collections;
 using System.Collections.Generic;
+using HotkeyEnum;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -55,7 +56,8 @@ public class ContextMenuItem : MonoBehaviour
         icon.gameObject.SetActive(itemData.icon);
         icon.sprite = itemData.icon;
         icon.rectTransform.sizeDelta = Vector2.one * itemData.iconSize;
-        hotkey.text = itemData.hotkey;
+        Binding binding = itemData.hotkey.GetBinding();
+        hotkey.text = binding != null ? binding.keys.GetCombinationString() : string.Empty;
         seperator.SetActive(itemData.includeSeperator);
         UpdateInteractable();
         UpdateChecked();

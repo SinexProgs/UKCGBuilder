@@ -11,7 +11,7 @@ namespace UnityEngine.UI.Extensions
         public int verticalPadding;
 
         //tooltip text
-#if UNITY_2022_1_OR_NEWER
+#if FALSE // I don't want to replace legacy Text with TMP (lazy)
         public TMPro.TMP_Text thisText;
 #else
         public Text thisText;

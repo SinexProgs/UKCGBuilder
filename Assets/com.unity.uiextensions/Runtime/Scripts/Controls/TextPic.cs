@@ -16,7 +16,7 @@ namespace UnityEngine.UI.Extensions {
     [AddComponentMenu("UI/Extensions/TextPic")]
        
     [ExecuteInEditMode] // Needed for culling images that are not used //
-#if UNITY_2022_1_OR_NEWER
+#if FALSE // I don't want to replace legacy Text with TMP (lazy)
     public class TextPic : TMPro.TMP_Text, IPointerClickHandler, IPointerExitHandler, IPointerEnterHandler, ISelectHandler
 #else
     public class TextPic : Text, IPointerClickHandler, IPointerExitHandler, IPointerEnterHandler, ISelectHandler
@@ -470,7 +470,7 @@ namespace UnityEngine.UI.Extensions {
 		/// UNITY METHODS ///
 
         protected override void OnPopulateMesh(VertexHelper toFill) {
-#if UNITY_2022_1_OR_NEWER
+#if FALSE // I don't want to replace legacy Text with TMP (lazy)
             originalText = text;
             text = GetOutputText();
 			base.OnPopulateMesh(toFill);

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using HotkeyEnum;
 
 public class HotkeyListener : MonoBehaviour
 {
@@ -26,7 +27,7 @@ public class HotkeyListener : MonoBehaviour
         }
     }
 
-    public static void AddHotkey(Hotkeys.Hotkey hotkey, UnityAction action) => AddHotkey(Hotkeys.GetHotkey(hotkey), action);
+    public static void AddHotkey(Hotkey hotkey, UnityAction action) => AddHotkey(hotkey.GetBinding(), action);
     public static void AddHotkey(Binding bind, UnityAction action)
     {
         var h = instance;
@@ -42,14 +43,14 @@ public class HotkeyListener : MonoBehaviour
         }
     }
 
-    public static void RemoveHotkey(Hotkeys.Hotkey hotkey) => RemoveHotkey(Hotkeys.GetHotkey(hotkey));
+    public static void RemoveHotkey(Hotkey hotkey) => RemoveHotkey(hotkey.GetBinding());
     public static void RemoveHotkey(Binding bind)
     {
         instance.listenedHotkeys.Remove(bind);
     }
 
-    public static void RemoveListener(Hotkeys.Hotkey hotkey, UnityAction action) =>
-        RemoveListener(Hotkeys.GetHotkey(hotkey), action);
+    public static void RemoveListener(Hotkey hotkey, UnityAction action) =>
+        RemoveListener(hotkey.GetBinding(), action);
     public static void RemoveListener(Binding bind, UnityAction action)
     {
         var h = instance;

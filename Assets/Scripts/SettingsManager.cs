@@ -215,7 +215,7 @@ public class EditorValuesContainer
     // View
     public bool alwaysShowAxes = false;
     // Camera
-    public bool orthoView = false;
+    public bool          orthoView      = false;
     public TransformData perspTransData = new TransformData(new Vector3(-2, 10, -2), Quaternion.Euler(45, 45, 0));
     public TransformData orthoTransData = new TransformData(new Vector3(-20, 22.45f, -20), Quaternion.Euler(30, 45, 0));
 

@@ -3,11 +3,11 @@ using UnityEngine;
 
 public static class KeyCodeExtensions
 {
-    public static string ToKeyName(this KeyCode key)
+    public static string ToKeyName(this KeyCode key, bool colored = false)
     {
         return key switch
         {
-            KeyCode.None => "None",
+            KeyCode.None => colored ? "<color=grey>None</color>" : "None",
             KeyCode.Backspace => "Backspc",
             KeyCode.Delete => "Del",
             KeyCode.Tab => "Tab",
@@ -151,7 +151,7 @@ public static class KeyCodeExtensions
             KeyCode.Mouse4 => "M5",
             KeyCode.Mouse5 => "M6",
             KeyCode.Mouse6 => "M7",
-            _ => key.ToString()
+            _ => colored ? $"<color=#FFBFBF>{key.ToString()}</color>" : key.ToString()
         };
     }
 
