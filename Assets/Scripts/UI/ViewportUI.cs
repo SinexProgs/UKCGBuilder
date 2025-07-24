@@ -55,6 +55,9 @@ public class ViewportUI : MonoBehaviour
     bool dragging = false;
 
     GameObject lastFocusActivator;
+    
+    public bool HitAnyColumn { get; private set; } = false;
+    
     public void SetFocused(bool focused, GameObject activator)
     {
         if (focused)
@@ -99,6 +102,7 @@ public class ViewportUI : MonoBehaviour
         if (!focused || !SessionManager.instance.patternOpened || ScreenshotWindow.instance.gameObject.activeSelf || UsefulFunctions.IsOverUI()) return;
         Ray ray = Camera3DController.instance.cam.ScreenPointToRay(Input.mousePosition);
         bool hit = Physics.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity, columnMask);
+        HitAnyColumn = hit;
         RaycastData rayData = new RaycastData(hit, hitInfo);
         //print(hitInfo.transform.gameObject.name);
         bool diffColumn = false;

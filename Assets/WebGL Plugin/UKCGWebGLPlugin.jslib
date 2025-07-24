@@ -18,9 +18,14 @@
 
 	SetFullscreenWebGL: function (fullscreen) {
 		if (fullscreen)
-			SetFullscreen(1);
+			MyGameInstance.SetFullscreen(1);
 		else
-			SetFullscreen(0);
+			MyGameInstance.SetFullscreen(0);
+	},
+	
+	DebugLog: function (messagePtr) {
+		message = UTF8ToString(messagePtr);
+		console.log(message);
 	}
 };
 

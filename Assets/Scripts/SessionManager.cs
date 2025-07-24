@@ -170,11 +170,12 @@ public class SessionManager : MonoBehaviour
         onPatternStateChanged?.Invoke(true);
     }
 
-    bool AllowToCloseApp()
+    bool AllowToCloseApp() => AllowToCloseApp(false);
+    bool AllowToCloseApp(bool dontQuit)
     {
         if (patternOpened && patternModified)
         {
-            UnsavedQuitDialog(QuitFunc);
+            UnsavedQuitDialog(dontQuit ? ClosePattern : QuitFunc);
             return false;
         }
         return true;
@@ -259,7 +260,7 @@ public class SessionManager : MonoBehaviour
     public void WebGLTryToExit()
     {
         SettingsManager.SaveValues();
-        AllowToCloseApp();
+        AllowToCloseApp(true);
     }
 
     public void WebGLLoadFile(string url)

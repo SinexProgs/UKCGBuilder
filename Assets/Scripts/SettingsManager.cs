@@ -26,16 +26,30 @@ public class SettingsManager : MonoBehaviour
         LoadSettings();
         LoadValues();
         LoadControls();
+        
+#if UNITY_WEBGL && !UNITY_EDITOR
+        WebGLUtils.DebugLog(Application.persistentDataPath);
+#endif
     }
 
-    // ???
-    /*void Update()
+    //TODO: This doesn't seem to help? The values just refuse to save on WebGL most of the time.
+#if UNITY_WEBGL && !UNITY_EDITOR
+    private const float valuesAutoSaveSlowSpeed = 1f / 10f;
+    private const float valuesAutoSaveFastSpeed = 1f / 4f;
+    private float valuesAutoSaveTimer = 0f;
+    
+    void LateUpdate()
     {
-        if (Input.GetKeyDown(KeyCode.F4))
+        bool activeEditing = ViewportUI.instance.HitAnyColumn || ColumnData.AmountOfSubscribedForChanges > 0;
+        valuesAutoSaveTimer += Time.deltaTime * (activeEditing ? valuesAutoSaveSlowSpeed : valuesAutoSaveFastSpeed);
+        if (valuesAutoSaveTimer >= 1f)
         {
-            ResetAllSettings();
+            valuesAutoSaveTimer = 0f;
+            SaveValues();
         }
-    }*/
+    }
+#endif
+    
     void OnApplicationQuit()
     {
         SaveValues();
@@ -215,7 +229,7 @@ public class EditorValuesContainer
     // View
     public bool alwaysShowAxes = false;
     // Camera
-    public bool          orthoView      = false;
+    public bool orthoView      = false;
     public TransformData perspTransData = new TransformData(new Vector3(-2, 10, -2), Quaternion.Euler(45, 45, 0));
     public TransformData orthoTransData = new TransformData(new Vector3(-20, 22.45f, -20), Quaternion.Euler(30, 45, 0));
 

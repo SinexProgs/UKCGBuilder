@@ -99,8 +99,10 @@
 				container.style.top = Math.floor((window.innerHeight - h) / 2) + "px";
 				container.style.left = Math.floor((window.innerWidth - w) / 2) + "px";
 			}
+			var MyGameInstance = null;
 			createUnityInstance(canvas, config, progressHandler).then(function (instance) {
 				canvas = instance.Module.canvas;
+				MyGameInstance = instance;
 				onResize();
 			});
 			window.addEventListener('resize', onResize);
