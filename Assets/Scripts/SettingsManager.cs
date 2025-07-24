@@ -31,24 +31,6 @@ public class SettingsManager : MonoBehaviour
         WebGLUtils.DebugLog(Application.persistentDataPath);
 #endif
     }
-
-    //TODO: This doesn't seem to help? The values just refuse to save on WebGL most of the time.
-#if UNITY_WEBGL && !UNITY_EDITOR
-    private const float valuesAutoSaveSlowSpeed = 1f / 10f;
-    private const float valuesAutoSaveFastSpeed = 1f / 4f;
-    private float valuesAutoSaveTimer = 0f;
-    
-    void LateUpdate()
-    {
-        bool activeEditing = ViewportUI.instance.HitAnyColumn || ColumnData.AmountOfSubscribedForChanges > 0;
-        valuesAutoSaveTimer += Time.deltaTime * (activeEditing ? valuesAutoSaveSlowSpeed : valuesAutoSaveFastSpeed);
-        if (valuesAutoSaveTimer >= 1f)
-        {
-            valuesAutoSaveTimer = 0f;
-            SaveValues();
-        }
-    }
-#endif
     
     void OnApplicationQuit()
     {
