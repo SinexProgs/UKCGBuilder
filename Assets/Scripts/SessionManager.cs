@@ -291,7 +291,6 @@ public class SessionManager : MonoBehaviour
 
     public void WebGLFileSaved()
     {
-        patternHasSave = true;
         patternModified = false;
         PatternIOHelpers.DisplaySavedMessage();
     }
