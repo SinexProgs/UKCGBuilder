@@ -81,40 +81,6 @@ namespace SinexProgs.Helpers
         {
             return CheckCapsuleCollider(capsule, offset, GetLayerCollisionMask(capsule.gameObject.layer));
         }
-
-        /*public static float GetPositionInEllipse(float centerX, float centerY, float sizeX, float sizeY, float pointX, float pointY)
-        {
-            float p = (pointX - centerX).Squared() / sizeX.Squared() + (pointY - centerY).Squared() / sizeY.Squared();
-            return p;
-        }
-        public static float GetPositionInEllipseRect(float startX, float startY, float endX, float endY, float pointX, float pointY)
-        {
-            if (startX > endX)
-            {
-                float start = startX;
-                startX = endX;
-                endX = start;
-            }
-            if (startY > endY)
-            {
-                float start = startY;
-                startY = endY;
-                endY = start;
-            }
-            float centerX = (startX + endX) * .5f;
-            float centerY = (startY + endY) * .5f;
-            float sizeX = endX - startX;
-            float sizeY = endY - startY;
-            return GetPositionInEllipse(centerX, centerY, sizeX, sizeY, pointX, pointY);
-        }
-        public static float GetPositionInEllipseRightRect(float startX, float startY, float endX, float endY, float pointX, float pointY)
-        {
-            float centerX = (startX + endX) * .5f;
-            float centerY = (startY + endY) * .5f;
-            float sizeX = endX - startX;
-            float sizeY = endY - startY;
-            return GetPositionInEllipse(centerX, centerY, sizeX, sizeY, pointX, pointY);
-        }*/
         
         public static bool RaycastAtYPlane(Ray ray, float yPlane, out Vector3 point)
         {
@@ -141,27 +107,37 @@ namespace SinexProgs.Helpers
             float cd = c < d ? c : d;
             return   ab < cd ? ab : cd;
         }
+        
+        public static float Max(float a, float b, float c)
+        {
+            float ab = a > b ? a : b;
+            return    ab > c ? ab : c;
+        }
+        public static float Min(float a, float b, float c)
+        {
+            float ab = a < b ? a : b;
+            return    ab < c ? ab : c;
+        }
 
         private static PointerEventData _eventDataCurrentPosition;
         private static List<RaycastResult> _results;
+        public static readonly int IgnoreUIRaycastLayer = LayerMask.NameToLayer("Ignore UI Raycast");
         public static bool IsOverUI()
         {
             _eventDataCurrentPosition = new PointerEventData(EventSystem.current) { position = Input.mousePosition };
             _results = new List<RaycastResult>();
             EventSystem.current.RaycastAll(_eventDataCurrentPosition, _results);
-            /*foreach (RaycastResult r in _results)
+            foreach (RaycastResult r in _results)
             {
-                Debug.Log(r.gameObject.transform.parent.name);
-            }*/
-            return _results.Count > 0;
+                if (r.gameObject.layer != IgnoreUIRaycastLayer)
+                    return true;
+            }
+            return false;
         }
 
         public static int SetBit(int value, bool bitval, int bitpos)
         {
-            if (bitval)
-                return EnableBit(value, bitpos);
-            else
-                return DisableBit(value, bitpos);
+            return bitval ? EnableBit(value, bitpos) : DisableBit(value, bitpos);
         }
         public static int EnableBit(int value, int bitpos) => value | (1 << bitpos);
         public static int DisableBit(int value, int bitpos) => value & ~(1 << bitpos);
@@ -177,6 +153,23 @@ namespace SinexProgs.Helpers
         public static void EnableBitRef(ref int value, int bitpos) => value |= (1 << bitpos);
         public static void DisableBitRef(ref int value, int bitpos) => value &= ~(1 << bitpos);
         public static bool GetBit(int value, int bitpos) => (value & (1 << bitpos)) != 0;
+        
+        public static Rect GetWorldRect(RectTransform rectTrans)
+        {
+            Rect rect = rectTrans.rect;
+            rect.min = rectTrans.TransformPoint(rect.min);
+            rect.max = rectTrans.TransformPoint(rect.max);
+            return rect;
+        }
+        public static Rect GetLocalRect(RectTransform rectTrans, Transform localTrans)
+        {
+            Rect rect = rectTrans.rect;
+            RectTransform parent = (RectTransform)rectTrans.parent;
+            rect.min = localTrans.InverseTransformPoint(parent.TransformPoint(rect.min));
+            rect.max = localTrans.InverseTransformPoint(parent.TransformPoint(rect.max));
+            return rect;
+        }
+
 
         #endregion
 
@@ -207,6 +200,25 @@ namespace SinexProgs.Helpers
                    other.yMin >= rect.yMin &&
                    other.xMax <= rect.xMax &&
                    other.yMax <= rect.yMax;
+        }
+        
+        public static Rect InverseTransformRect(this RectTransform transform, Rect rect)
+        {
+            rect.min = transform.InverseTransformPoint(rect.min);
+            rect.max = transform.InverseTransformPoint(rect.max);
+            return rect;
+        }
+        public static Rect TransformRect(this RectTransform transform, Rect rect)
+        {
+            rect.min = transform.TransformPoint(rect.min);
+            rect.max = transform.TransformPoint(rect.max);
+            return rect;
+        }
+        public static Rect TransformRect(this RectTransform transform, Rect rect, RectTransform targetTransform)
+        {
+            rect.min = targetTransform.InverseTransformPoint(transform.TransformPoint(rect.min));
+            rect.max = targetTransform.InverseTransformPoint(transform.TransformPoint(rect.max));
+            return rect;
         }
         #endregion
     }

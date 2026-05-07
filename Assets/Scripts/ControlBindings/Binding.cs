@@ -8,61 +8,86 @@ public class Binding
 {
     [NonSerialized] public string name;
     public Keys keys;
+    public Keys altKeys;
 
-    [NonSerialized] public readonly Keys origKeys;
+    [field:NonSerialized] public Keys origKeys { get; private set; }
+    [field:NonSerialized] public Keys origAltKeys { get; private set; }
     
-    public Binding(string name, KeyCode key)
-    {
-        this.name = name;
-        keys      = new Keys(key);
-        origKeys  = keys;
-    }
-    public Binding(string name, KeyCode key1, KeyCode key2)
-    {
-        this.name = name;
-        keys      = new Keys(key1, key2);
-        origKeys  = keys;
-    }
-    public Binding(string name, KeyCode key1, KeyCode key2, KeyCode key3)
+    /*public Binding(string name, KeyCode key1 = KeyCode.None, KeyCode key2 = KeyCode.None, KeyCode key3 = KeyCode.None)
     {
         this.name = name;
         keys      = new Keys(key1, key2, key3);
+        altKeys   = new Keys();
         origKeys  = keys;
+    }*/
+    public Binding(string name, 
+        KeyCode key1 = KeyCode.None, KeyCode key2 = KeyCode.None, KeyCode key3 = KeyCode.None, 
+        KeyCode altkey1 = KeyCode.None, KeyCode altkey2 = KeyCode.None, KeyCode altkey3 = KeyCode.None)
+    {
+        this.name   = name;
+        keys        = new Keys(key1, key2, key3);
+        altKeys     = new Keys(altkey1, altkey2, altkey3);
+        origKeys    = keys;
+        origAltKeys = altKeys;
     }
 
     public void Reset()
     {
         keys = origKeys;
+        altKeys = origAltKeys;
     }
     public void Clear()
     {
         keys = new Keys();
+        altKeys = new Keys();
     }
+    
+    public void SetOriginalKeys(Keys k) => origKeys = k;
+    public void SetOriginalAltKeys(Keys k) => origAltKeys = k;
 
     public bool IsModified()
     {
         return keys != origKeys;
     }
-    
-    public bool IsHeld()
+
+    public bool IsAltModified()
     {
-        KeyCode key1 = keys.key1, key2 = keys.key2, key3 = keys.key3;
-        return !Hotkeys.MuteAllControls && GetKeyOrIfNotSet(key1) && GetKeyOrIfNotSet(key2) && GetKeyOrIfNotSet(key3);
-    }
-    public bool IsDown()
-    {
-        KeyCode key1 = keys.key1, key2 = keys.key2, key3 = keys.key3;
-        return !Hotkeys.MuteAllControls && (
-               (GetKeyDownIfSet(key1) && GetKeyOrIfNotSet(key2) && GetKeyOrIfNotSet(key3)) ||
-               (GetKeyOrIfNotSet(key1) && GetKeyDownIfSet(key2) && GetKeyOrIfNotSet(key3)) ||
-               (GetKeyOrIfNotSet(key1) && GetKeyOrIfNotSet(key2) && GetKeyDownIfSet(key3)));
+        return altKeys != origAltKeys;
     }
     
-    public (char key1, char key2, char key3) Serialize()
+    public bool IsHeld() => keys.InputIsHeld() || altKeys.InputIsHeld();
+    public bool IsDown() => keys.InputIsDown() || altKeys.InputIsDown();
+    public float GetValue() => Mathf.Max(keys.InputGetValue(), altKeys.InputGetValue());
+    public float GetValueDown() => Mathf.Max(keys.InputGetValueDown(), altKeys.InputGetValueDown());
+
+    public string GetCombinationString(HotkeyTextParams textParams) => GetCombinationString(textParams.slash, textParams.color);
+    public string GetCombinationString(bool useSlash = false, string orColor = "")
+    {
+        if (altKeys.IsAnyKeySet())
+            return keys.GetCombinationString() + 
+                   (!string.IsNullOrEmpty(orColor), useSlash) switch
+                   {
+                       (false, false) => " or ",
+                       (true,  false) => $" <color={orColor}>or</color> ",
+                       (false,  true) => "/",
+                       (true,   true) => $"<color={orColor}>/</color>"
+                   } + altKeys.GetCombinationString();
+        return keys.GetCombinationString();
+    }
+
+    public (int key1, int key2, int key3) Serialize()
     {
         return keys.Serialize();
     }
-    public void Deserialize(char char1, char char2, char char3)
+    public (int key1, int key2, int key3) SerializeAlt()
+    {
+        return keys.Serialize();
+    }
+    public void Deserialize(int char1, int char2, int char3)
+    {
+        keys.Deserialize(char1, char2, char3);
+    }
+    public void DeserializeAlt(int char1, int char2, int char3)
     {
         keys.Deserialize(char1, char2, char3);
     }

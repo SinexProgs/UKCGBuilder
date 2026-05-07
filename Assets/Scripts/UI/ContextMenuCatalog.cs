@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public class ContextMenuCatalog : MonoBehaviour, IPointerEnterHandler
 {
     public Button button;
-    public List<ContextMenuItemData> itemDatas = new List<ContextMenuItemData>();
+    public List<ContextMenuItemData> itemDatas = new();
     public Vector2 offset;
 
     private RectTransform rectTransform;

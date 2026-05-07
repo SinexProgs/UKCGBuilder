@@ -14,8 +14,8 @@ public class ScaleIfOOB : MonoBehaviour
 
     void OnValidate()
     {
-        if (!panel) panel   = (RectTransform)transform;
-        if (!parent) parent = (RectTransform)panel.parent;
+        panel  ??= (RectTransform)transform;
+        parent ??= (RectTransform)panel.parent;
     }
 
     void Awake()
@@ -27,8 +27,8 @@ public class ScaleIfOOB : MonoBehaviour
     void LateUpdate()
     {
         //panel.localScale = startSize;
-        Rect panelRect  = GetWorldRect(panel);
-        Rect parentRect = GetWorldRect(parent);
+        Rect panelRect  = UsefulFunctions.GetWorldRect(panel);
+        Rect parentRect = UsefulFunctions.GetWorldRect(parent);
         if (!parentRect.Contains(panelRect))
         {
             float xMinEx = (panelRect.size.x - (parentRect.xMin - panelRect.xMin) * 2f) / panelRect.size.x;
@@ -38,13 +38,5 @@ public class ScaleIfOOB : MonoBehaviour
             float maxEx  = UsefulFunctions.Min(xMinEx, yMinEx, xMaxEx, yMaxEx);
             panel.localScale *= maxEx;
         }
-    }
-
-    Rect GetWorldRect(RectTransform rectTrans)
-    {
-        Rect rect = rectTrans.rect;
-        rect.min = rectTrans.TransformPoint(rect.min);
-        rect.max = rectTrans.TransformPoint(rect.max);
-        return rect;
     }
 }

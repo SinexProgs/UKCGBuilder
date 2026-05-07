@@ -172,7 +172,7 @@ public class ColumnData : MonoBehaviour
     CellPrefab GetPrefabToShow()
     {
         if (hovered && SettingsManager.values.editorMode == EditorMode.Prefab)
-            return PrefabModeWindow.instance.value;
+            return SettingsManager.values.selectedPrefab;
         if (fakePrefab)
             return fakePrefabVal;
         return cellData.prefab;
@@ -180,7 +180,7 @@ public class ColumnData : MonoBehaviour
     CellPrefab GetPrefabToShow(bool ghosted)
     {
         if (ghosted)
-            return PrefabModeWindow.instance.value;
+            return SettingsManager.values.selectedPrefab;
         if (fakePrefab)
             return fakePrefabVal;
         return cellData.prefab;

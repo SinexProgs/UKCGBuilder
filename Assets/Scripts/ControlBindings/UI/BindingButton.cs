@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,11 +8,22 @@ using UnityEngine.UI;
 public class BindingButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public Button button;
+    public Image image;
     public Text label;
+    public LoadingTextDots dots;
     
     private UIBindingLine parentLine;
     private int keyNum;
+
+    private bool disableForAFrame = false;
     
+    public RectTransform rectTransform { get; private set; }
+
+    private void Awake()
+    {
+        rectTransform = (RectTransform)transform;
+    }
+
     public void SetBindLine(UIBindingLine line, int keyNum)
     {
         parentLine = line;
@@ -20,11 +32,24 @@ public class BindingButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     void Update()
     {
-        if (isOver && Input.GetKeyDown(KeyCode.Backspace))
+        if (isOver && parentLine && Input.GetKeyDown(KeyCode.Backspace))
         {
             parentLine.ClearKey(keyNum);
         }
+
+        if (disableForAFrame)
+        {
+            if (button.interactable)
+                button.interactable = false;
+            else
+            {
+                button.interactable = true;
+                disableForAFrame = false;
+            }
+        }
     }
+    
+    public void DisableForAFrame() => disableForAFrame = true;
 
     private bool isOver = false;
     

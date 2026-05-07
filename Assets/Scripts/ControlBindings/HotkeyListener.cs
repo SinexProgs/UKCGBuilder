@@ -18,7 +18,7 @@ public class HotkeyListener : MonoBehaviour
 
     void Update()
     {
-        if (Input.anyKeyDown && !Hotkeys.MuteAllControls)
+        if (InputEx.AnyKeyDown && !Hotkeys.MuteAllControls)
         {
             foreach (var hotkey in listenedHotkeys)
             {

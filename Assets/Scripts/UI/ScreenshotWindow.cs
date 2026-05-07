@@ -153,8 +153,7 @@ public class ScreenshotWindow : MonoBehaviour
     {
         if (SessionManager.instance.patternHasSave)
             return $"{SessionManager.instance.lastFileName} screenshot";
-        else
-            return $"Screenshot";
+        return "Screenshot";
     }
     
     #if UNITY_WEBGL && !UNITY_EDITOR

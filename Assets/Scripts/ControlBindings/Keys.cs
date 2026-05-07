@@ -1,5 +1,8 @@
 ﻿using System;
+using SinexProgs.Helpers;
 using UnityEngine;
+
+using IU = InputUtils;
 
 [Serializable]
 public struct Keys : IEquatable<Keys>
@@ -8,19 +11,7 @@ public struct Keys : IEquatable<Keys>
     public KeyCode key2;
     public KeyCode key3;
     
-    public Keys(KeyCode key)
-    {
-        key1 = key;
-        key2 = KeyCode.None;
-        key3 = KeyCode.None;
-    }
-    public Keys(KeyCode key1, KeyCode key2)
-    {
-        this.key1 = key1;
-        this.key2 = key2;
-        key3      = KeyCode.None;
-    }
-    public Keys(KeyCode key1, KeyCode key2, KeyCode key3)
+    public Keys(KeyCode key1 = KeyCode.None, KeyCode key2 = KeyCode.None, KeyCode key3 = KeyCode.None)
     {
         this.key1 = key1;
         this.key2 = key2;
@@ -58,6 +49,11 @@ public struct Keys : IEquatable<Keys>
     
     public string GetCombinationString()
     {
+        if (!IsAnyKeySet())
+        {
+            return "<color=#FFBFBF>[NO BIND]</color>";
+        }
+        
         bool key1Bound = key1 != KeyCode.None;
         bool key2Bound = key2 != KeyCode.None;
         bool key3Bound = key3 != KeyCode.None;
@@ -97,12 +93,40 @@ public struct Keys : IEquatable<Keys>
         if (key3 != KeyCode.None) result++;
         return result;
     }
+
+    public bool IsAnyKeySet() => key1 != KeyCode.None || key2 != KeyCode.None || key3 != KeyCode.None;
+    public bool AreAllKeysSet() => key1 != KeyCode.None && key2 != KeyCode.None && key3 != KeyCode.None;
     
-    public (char key1, char key2, char key3) Serialize()
+    public bool InputIsHeld()
     {
-        return ((char)key1, (char)key2, (char)key3);
+        return !Hotkeys.MuteAllControls && IsAnyKeySet() && 
+               IU.GetKeyOrIfNotSet(key1) && IU.GetKeyOrIfNotSet(key2) && IU.GetKeyOrIfNotSet(key3);
     }
-    public void Deserialize(char char1, char char2, char char3)
+    public bool InputIsDown()
+    {
+        return !Hotkeys.MuteAllControls && IsAnyKeySet() && (
+            (IU.GetKeyDownIfSet(key1) && IU.GetKeyOrIfNotSet(key2) && IU.GetKeyOrIfNotSet(key3)) ||
+            (IU.GetKeyOrIfNotSet(key1) && IU.GetKeyDownIfSet(key2) && IU.GetKeyOrIfNotSet(key3)) ||
+            (IU.GetKeyOrIfNotSet(key1) && IU.GetKeyOrIfNotSet(key2) && IU.GetKeyDownIfSet(key3)));
+    }
+    public float InputGetValue()
+    {
+        if (Hotkeys.MuteAllControls || !IsAnyKeySet()) return 0f;
+        return UsefulFunctions.Min(
+            IU.GetKeyValueOrIfNotSet(key1), IU.GetKeyValueOrIfNotSet(key2), IU.GetKeyValueOrIfNotSet(key3));
+    }
+    public float InputGetValueDown()
+    {
+        if (Hotkeys.MuteAllControls || !IsAnyKeySet()) return 0f;
+        return UsefulFunctions.Min(
+            IU.GetKeyValueDownOrIfNotSet(key1), IU.GetKeyValueDownOrIfNotSet(key2), IU.GetKeyValueDownOrIfNotSet(key3));
+    }
+
+    public (int key1, int key2, int key3) Serialize()
+    {
+        return ((int)key1, (int)key2, (int)key3);
+    }
+    public void Deserialize(int char1, int char2, int char3)
     {
         key1 = (KeyCode)char1;
         key2 = (KeyCode)char2;

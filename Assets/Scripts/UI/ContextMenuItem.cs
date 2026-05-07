@@ -57,7 +57,7 @@ public class ContextMenuItem : MonoBehaviour
         icon.sprite = itemData.icon;
         icon.rectTransform.sizeDelta = Vector2.one * itemData.iconSize;
         Binding binding = itemData.hotkey.GetBinding();
-        hotkey.text = binding != null ? binding.keys.GetCombinationString() : string.Empty;
+        hotkey.text = binding != null ? binding.GetCombinationString() : string.Empty;
         seperator.SetActive(itemData.includeSeperator);
         UpdateInteractable();
         UpdateChecked();

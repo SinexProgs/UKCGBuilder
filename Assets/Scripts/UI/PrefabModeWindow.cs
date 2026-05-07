@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class PrefabModeWindow : MonoBehaviour
 {
     public Dropdown prefabDD;
-    public CellPrefab value { get; private set; }
+    //public CellPrefab value { get; private set; }
 
     public static PrefabModeWindow instance;
 
@@ -15,8 +15,8 @@ public class PrefabModeWindow : MonoBehaviour
     {
         instance = this;
 
-        value = CellPrefab.None;
-        prefabDD.onValueChanged.AddListener(x => value = StaticEditorFunctions.GetPrefabFromNum(x));
+        prefabDD.onValueChanged.AddListener(x =>
+            SettingsManager.values.selectedPrefab = StaticEditorFunctions.GetPrefabFromNum(x));
     }
 
     void Start()
@@ -25,33 +25,23 @@ public class PrefabModeWindow : MonoBehaviour
         ActivateIfPrefabMode(default);
     }
 
+    void OnEnable()
+    {
+        prefabDD.value = SettingsManager.values.selectedPrefab.GetPrefabOrderNumber();
+    }
+
     void ActivateIfPrefabMode(EditorMode prevMode)
     {
         bool prefabMode = SettingsManager.values.editorMode == EditorMode.Prefab;
         gameObject.SetActive(prefabMode);
     }
     
-    /*void Update()
-    {
-        if (SettingsManager.values.editorMode == EditorMode.Prefab)
-        {
-            gameObject.SetActive(true);
-            if (Hotkeys.CopyPrefabToCurrent && ColumnData.HoveredColumn)
-            {
-                prefabDD.value = ColumnData.HoveredColumn.cellData.prefab.GetPrefabOrderNumber();
-                value = ColumnData.HoveredColumn.cellData.prefab;
-            }
-        }
-        else
-            gameObject.SetActive(false);
-    }*/
-
     void Update()
     {
         if (Hotkeys.CopyPrefabToCurrent.IsDown() && ColumnData.HoveredColumn)
         {
             prefabDD.value = ColumnData.HoveredColumn.cellData.prefab.GetPrefabOrderNumber();
-            value = ColumnData.HoveredColumn.cellData.prefab;
+            SettingsManager.values.selectedPrefab = ColumnData.HoveredColumn.cellData.prefab;
         }
     }
 }

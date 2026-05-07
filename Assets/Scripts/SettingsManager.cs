@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using UKCGBuilderSourceGenerators.Attributes;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
@@ -60,8 +61,8 @@ public class SettingsManager : MonoBehaviour
     const string fileName = "settings.json";
     const string backupFileName = "backupSettings.json";
     const string valuesFileName = "editorValues.json";
-    const string controlsFileName = "controls.bin";
-    const string backupControlsFileName = "backupControls.bin";
+    const string controlsFileName = "controls.csv";
+    const string backupControlsFileName = "backupControls.csv";
 #if UNITY_WEBGL && !UNITY_EDITOR
     static string settingsFolderPath = Application.persistentDataPath;
 #else
@@ -84,7 +85,7 @@ public class SettingsManager : MonoBehaviour
         else
         {
             JsonUtility.FromJsonOverwrite(File.ReadAllText(path), settings);
-            settings.CopyToOther(prevSettings);
+            settings.CopyTo(prevSettings);
         }
         onSettingsLoaded.Invoke(settings);
     }
@@ -94,7 +95,7 @@ public class SettingsManager : MonoBehaviour
         if (!Directory.Exists(settingsFolderPath))
             Directory.CreateDirectory(settingsFolderPath);
         File.WriteAllText(path, JsonUtility.ToJson(settings, true));
-        settings.CopyToOther(prevSettings);
+        settings.CopyTo(prevSettings);
         onSettingsLoaded.Invoke(settings);
     }
 
@@ -176,7 +177,7 @@ public class SettingsManager : MonoBehaviour
     }
     public static void RevertSettings()
     {
-        prevSettings.CopyToOther(settings);
+        prevSettings.CopyTo(settings);
         onSettingsLoaded.Invoke(settings);
         UIBindingLine.onBindsRevert?.Invoke();
     }
@@ -196,7 +197,7 @@ public class SettingsManager : MonoBehaviour
     }
 }
 
-[System.Serializable]
+[System.Serializable, CopyToMethod]
 public class EditorValuesContainer
 {
     // General
@@ -205,6 +206,7 @@ public class EditorValuesContainer
     // Toolbar modes
     public SelectionDrag selectionDrag = SelectionDrag.Brush;
     public EditorMode editorMode = EditorMode.Height;
+    public CellPrefab selectedPrefab = CellPrefab.None;
     public PrefabFilterFlag prefabFilterFlag = PrefabFilterFlag.All;
     // Toolbar switches
     public bool showHeightNum = false;
@@ -212,28 +214,11 @@ public class EditorValuesContainer
     public bool alwaysShowAxes = false;
     // Camera
     public bool orthoView      = false;
-    public TransformData perspTransData = new TransformData(new Vector3(-2, 10, -2), Quaternion.Euler(45, 45, 0));
-    public TransformData orthoTransData = new TransformData(new Vector3(-20, 22.45f, -20), Quaternion.Euler(30, 45, 0));
-
-    public void CopyToOther(EditorValuesContainer other)
-    {
-        other.view3D = view3D;
-        other.heightStep = heightStep;
-
-        other.selectionDrag = selectionDrag;
-        other.prefabFilterFlag = prefabFilterFlag;
-
-        other.showHeightNum = showHeightNum;
-
-        other.alwaysShowAxes = alwaysShowAxes;
-
-        other.orthoView = orthoView;
-        other.perspTransData = perspTransData;
-        other.orthoTransData = orthoTransData;
-    }
+    public TransformData perspTransData = new(new Vector3(-2, 10, -2), Quaternion.Euler(45, 45, 0));
+    public TransformData orthoTransData = new(new Vector3(-20, 22.45f, -20), Quaternion.Euler(30, 45, 0));
 }
 
-[System.Serializable]
+[System.Serializable, CopyToMethod]
 public class SettingsContainer
 {
     #if UNITY_WEBGL
@@ -247,7 +232,7 @@ public class SettingsContainer
     // General settings
     public bool uncappedHeight = false;
     public bool invertDragSelection = false;
-    public Vector2Int resolution = new Vector2Int(1920, 1080);
+    public Vector2Int resolution = new(1920, 1080);
     public bool fullscreen = true;
     // UI settings
     public bool bigCrosshair = false;
@@ -259,10 +244,10 @@ public class SettingsContainer
     public bool showPrefabMesh = true;
     public bool columnHeightColor = false;
     public JumpPadRender jumpPadRender = defaultJumpPadRender;
-    public Color hoveredColor3D = new Color(1f, 0.5f, 0f);
+    public Color hoveredColor3D = new(1f, 0.5f, 0f);
     public Color selectColor3D = Color.red;
-    public Color negSelectColor3D = new Color(0f, 0.25f, 1f);
-    public Color ghostingColor3D = new Color(1f, 0.8275f, 0f);
+    public Color negSelectColor3D = new(0f, 0.25f, 1f);
+    public Color ghostingColor3D = Color.white;
     public Color errorColor3D = Color.magenta;
     // 3D Camera settings
     public float cameraSensetivity = 2f;
@@ -271,34 +256,4 @@ public class SettingsContainer
     public float fov = 80f;
     public float orthoSize = 8f;
     public bool relativeYMovement = true;
-
-    public void CopyToOther(SettingsContainer other)
-    {
-        other.uncappedHeight = uncappedHeight;
-        other.invertDragSelection = invertDragSelection;
-        other.resolution = resolution;
-        other.fullscreen = fullscreen;
-
-        other.bigCrosshair = bigCrosshair;
-        other.uiScalingMode = uiScalingMode;
-        other.uiScalingFactor = uiScalingFactor;
-
-        other.quality = quality;
-        other.showDeathGrid = showDeathGrid;
-        other.showPrefabMesh = showPrefabMesh;
-        other.columnHeightColor = columnHeightColor;
-        other.jumpPadRender = jumpPadRender;
-        other.hoveredColor3D = hoveredColor3D;
-        other.selectColor3D = selectColor3D;
-        other.negSelectColor3D = negSelectColor3D;
-        other.ghostingColor3D = ghostingColor3D;
-        other.errorColor3D = errorColor3D;
-        
-        other.cameraSensetivity = cameraSensetivity;
-        other.cameraSpeed = cameraSpeed;
-        other.cameraSprintSpeed = cameraSprintSpeed;
-        other.fov = fov;
-        other.orthoSize = orthoSize;
-        other.relativeYMovement = relativeYMovement;
-    }
 }

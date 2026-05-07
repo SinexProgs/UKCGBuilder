@@ -86,7 +86,7 @@ public class InfoBar : MonoBehaviour
 
     private void UpdateText()
     {
-        positionText.text = $"X: {observedCell.x.ToString(), -2} / Y: {observedCell.y.ToString(), -2}";
+        positionText.text = $"<color=#ff7f7f>X</color>: {observedCell.x.ToString(), -2} / <color=#7f7fff>Y</color>: {observedCell.y.ToString(), -2}";
         if (observedCell.height < 10 && observedCell.height >= 0)
             cellInfoText.text = $"Height: {observedCell.height.ToString(), 2}  / Prefab: {observedCell.prefab.GetPrefabPrint()}";
         else    

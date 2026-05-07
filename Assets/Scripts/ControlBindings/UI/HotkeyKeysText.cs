@@ -8,14 +8,22 @@ public class HotkeyKeysText : MonoBehaviour
 {
     public Text text;
     public Hotkey hotkey;
+    public HotkeyTextParams hotkeyAndParams;
     public TriggerableLayoutRebuild rebuildTrigger;
 
     private RectTransform parent;
     
     void OnValidate()
     {
+        Debug.Log(gameObject.name + ": OnValidate");
         if (!text) text = GetComponent<Text>();
         if (!rebuildTrigger) rebuildTrigger = GetComponentInParent<TriggerableLayoutRebuild>();
+        hotkeyAndParams = new HotkeyTextParams
+        {
+            hotkey = hotkey,
+            color = "#808080",
+            slash = false
+        };
     }
     
     void Awake()
@@ -26,7 +34,7 @@ public class HotkeyKeysText : MonoBehaviour
     
     void UpdateText()
     {
-        text.text = hotkey.GetBinding().keys.GetCombinationString();
+        text.text = hotkeyAndParams.GetCombinationString();
         rebuildTrigger?.MarkForRebuild();
     }
 }
