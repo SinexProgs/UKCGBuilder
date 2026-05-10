@@ -2,7 +2,7 @@
     "view3D": true,
     "heightStep": 1,
     "selectionDrag": 0,
-    "editorMode": 0,
+    "editorMode": 1,
     "selectedPrefab": 48,
     "prefabFilterFlag": 31,
     "showHeightNum": false,

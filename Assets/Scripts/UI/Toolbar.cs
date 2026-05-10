@@ -92,17 +92,26 @@ public class Toolbar : MonoBehaviour
     void Update()
     {
         var values = SettingsManager.values;
-        heightStepSlider.value += AdvancedHotkeys.HeightStepChange;
+        int heightStepChange = AdvancedHotkeys.HeightStepChange;
+        if (heightStepChange != 0)
+        {
+            heightStepSlider.value += heightStepChange;
+            ChangeHighlighter.Trigger(heightStepChange > 0 ? "HeightStepChange+" : "HeightStepChange-");
+        }
+        AdvancedHotkeys.SetEditorMode(ref values.editorMode);
+        AdvancedHotkeys.SetBrush(ref values.selectionDrag);
         if (prevSelectionDrag != values.selectionDrag)
         {
             prevSelectionDrag = values.selectionDrag;
             selectionDragDropdown.value = (int)values.selectionDrag;
+            ChangeHighlighter.Trigger(selectionDragDropdown);
         }
-        AdvancedHotkeys.SetEditorMode(ref values.editorMode);
         if (prevEditorMode != values.editorMode)
         {
             prevEditorMode = values.editorMode;
-            modesToggles[(int)values.editorMode].isOn = true;
+            Toggle chosenToggle = modesToggles[(int)values.editorMode];
+            chosenToggle.isOn = true;
+            ChangeHighlighter.Trigger(chosenToggle);
             var option = selectionDragDropdown.options[(int)SelectionDrag.FloodFill];
             var catalog = selectMenuCatalog.itemDatas[selectMenuFloodFillIndex];
             if (values.editorMode == EditorMode.Height)

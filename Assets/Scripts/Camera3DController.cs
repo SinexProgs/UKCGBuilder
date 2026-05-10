@@ -80,9 +80,14 @@ public class Camera3DController : MonoBehaviour
         else
             values.perspTransData = perspDefaultTransformData;
         SyncTransform(false);
+        ChangeHighlighter.Trigger("ResetView");
     }
 
-    public void ToggleOrtho() => SettingsManager.values.orthoView.Invert();
+    public void ToggleOrtho()
+    {
+        SettingsManager.values.orthoView.Invert();
+        ChangeHighlighter.Trigger("ToggleOrtho");
+    }
 
     public void SyncTransform(bool changed = true)
     {
@@ -130,6 +135,7 @@ public class Camera3DController : MonoBehaviour
         {
             prevFullCap = fullCaptureMode;
             Cursor.lockState = fullCaptureMode ? CursorLockMode.Locked : CursorLockMode.None;
+            ChangeHighlighter.Trigger("FullCapture");
         }
         if (prevFov != fov)
         {

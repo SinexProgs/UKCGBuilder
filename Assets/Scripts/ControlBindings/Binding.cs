@@ -12,6 +12,12 @@ public class Binding
 
     [field:NonSerialized] public Keys origKeys { get; private set; }
     [field:NonSerialized] public Keys origAltKeys { get; private set; }
+
+    private float _repeatTimer = 0f;
+    private int _lastTimerUpdateFrame = -1;
+    
+    private const float _defaultRepeatDelay = 0.5f;
+    private const float _defaultRepeatInterval = 0.075f;
     
     /*public Binding(string name, KeyCode key1 = KeyCode.None, KeyCode key2 = KeyCode.None, KeyCode key3 = KeyCode.None)
     {
@@ -59,6 +65,33 @@ public class Binding
     public bool IsDown() => keys.InputIsDown() || altKeys.InputIsDown();
     public float GetValue() => Mathf.Max(keys.InputGetValue(), altKeys.InputGetValue());
     public float GetValueDown() => Mathf.Max(keys.InputGetValueDown(), altKeys.InputGetValueDown());
+
+    public bool IsDownRepeated(float repeatDelay = _defaultRepeatDelay, float repeatInterval = _defaultRepeatInterval)
+    {
+        if (IsDown())
+        {
+            _repeatTimer = repeatDelay;
+            return true;
+        }
+
+        if (IsHeld())
+        {
+            if (_lastTimerUpdateFrame != Time.frameCount)
+            {
+                _repeatTimer -= Time.deltaTime;
+                _lastTimerUpdateFrame = Time.frameCount;
+            }
+            if (_repeatTimer > 0f) return false;
+            
+            _repeatTimer += repeatInterval;
+            return true;
+        }
+
+        _repeatTimer = 0f;
+        return false;
+    }
+    public float GetValueDownRepeated(float repeatDelay = _defaultRepeatDelay, float repeatInterval = _defaultRepeatInterval) => 
+        IsDownRepeated() ? GetValue() : 0f;
 
     public string GetCombinationString(HotkeyTextParams textParams) => GetCombinationString(textParams.slash, textParams.color);
     public string GetCombinationString(bool useSlash = false, string orColor = "")

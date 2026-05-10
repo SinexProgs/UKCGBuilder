@@ -357,7 +357,7 @@ MonoBehaviour:
   meshes:
   - {fileID: 6347750070857131028}
   - {fileID: 2084592697144673451}
-  - {fileID: 6572490520942723414}
+  - {fileID: 3297085044695498176}
   - {fileID: 6787803627025883021}
   bounds:
   - {fileID: 7930250632402551356}
@@ -828,14 +828,14 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5269e3b8a3a413f45aaca050e59d9a11, type: 3}
+--- !u!1 &3297085044695498176 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1177541505822914904, guid: 5269e3b8a3a413f45aaca050e59d9a11, type: 3}
+  m_PrefabInstance: {fileID: 4437996869243208856}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4315073009000677678 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 465232685025265078, guid: 5269e3b8a3a413f45aaca050e59d9a11, type: 3}
-  m_PrefabInstance: {fileID: 4437996869243208856}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &6572490520942723414 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7395126015109907918, guid: 5269e3b8a3a413f45aaca050e59d9a11, type: 3}
   m_PrefabInstance: {fileID: 4437996869243208856}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &8115853750134696184 stripped

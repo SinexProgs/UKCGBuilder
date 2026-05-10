@@ -64,22 +64,24 @@ public static class InputEx
     private const int _exKeyCount = 4;
     private const float _mouseScrollDeadzone = 0.1f;
     
+    private const int _exKeysDownIgnoreMask = 0b1111;
+    
     private static int _prevKeysState = 0;
     private static int _curKeysState = 0;
 
-    public static bool ReGetKey(KeyCode key)
+    public static bool ReGetKey(KeyCode key, float deadzone = _mouseScrollDeadzone)
     {
         if (key >= 0) return Input.GetKey(key);
         switch (key)
         {
             case MouseScrollUp:
-                return Input.mouseScrollDelta.y > _mouseScrollDeadzone;
+                return Input.mouseScrollDelta.y > deadzone;
             case MouseScrollDown:
-                return Input.mouseScrollDelta.y < -_mouseScrollDeadzone;
+                return Input.mouseScrollDelta.y < -deadzone;
             case MouseScrollLeft:
-                return Input.mouseScrollDelta.x < -_mouseScrollDeadzone;
+                return Input.mouseScrollDelta.x < -deadzone;
             case MouseScrollRight:
-                return Input.mouseScrollDelta.x > _mouseScrollDeadzone;
+                return Input.mouseScrollDelta.x > deadzone;
         }
 
         return false;
@@ -99,7 +101,7 @@ public static class InputEx
         
         if (key < (KeyCode)(-_exKeyCount)) return false;
         
-        int downStates = _curKeysState & ~_prevKeysState;
+        int downStates = _curKeysState & (~_prevKeysState | _exKeysDownIgnoreMask);
         int position = -(int)key - 1;
         return (downStates & (1 << position)) != 0;
     }
@@ -159,7 +161,7 @@ public static class InputEx
         _curKeysState = GetExKeyState();
         
         AnyKey = Input.anyKey || _curKeysState != 0;
-        AnyKeyDown = Input.anyKeyDown || (_curKeysState & ~_prevKeysState) != 0;
+        AnyKeyDown = Input.anyKeyDown || (_curKeysState & (~_prevKeysState | _exKeysDownIgnoreMask)) != 0;
 
         /*if (GetKeyDown(MouseScrollUp))    Debug.Log($"{GetKeyValue(MouseScrollUp):F3} Up");
         if (GetKeyDown(MouseScrollDown))  Debug.Log($"{GetKeyValue(MouseScrollDown):F3} Down");

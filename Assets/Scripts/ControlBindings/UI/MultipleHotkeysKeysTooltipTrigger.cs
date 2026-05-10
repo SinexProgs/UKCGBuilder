@@ -7,25 +7,13 @@ using UnityEngine.UI.Extensions;
 public class MultipleHotkeysKeysTooltipTrigger : MonoBehaviour
 {
     public TooltipTrigger tooltipTrigger;
-    public Hotkey[] hotkeys;
     public HotkeyTextParams[] hotkeysAndParams;
     
     private string originalText;
 
     void OnValidate()
     {
-        Debug.Log(gameObject.name + ": OnValidate"); 
         if (!tooltipTrigger) tooltipTrigger = GetComponent<TooltipTrigger>();
-        if (hotkeysAndParams == null || hotkeysAndParams.Length != hotkeys.Length)
-        {
-            hotkeysAndParams = hotkeys.Select(x => 
-                new HotkeyTextParams
-                {
-                    hotkey = x,
-                    color = "#808080",
-                    slash = false
-                }).ToArray();
-        }
     }
     
     void Awake()

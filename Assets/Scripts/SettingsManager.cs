@@ -240,6 +240,7 @@ public class SettingsContainer
     public float uiScalingFactor = 1f;
     // Visual Settings
     public int quality = defaultQuality;
+    public bool showEnemyDeathGrid = true;
     public bool showDeathGrid = true;
     public bool showPrefabMesh = true;
     public bool columnHeightColor = false;

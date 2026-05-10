@@ -5,15 +5,16 @@
         "x": 1920,
         "y": 1080
     },
-    "fullscreen": false,
+    "fullscreen": true,
     "bigCrosshair": false,
     "uiScalingMode": 1,
     "uiScalingFactor": 1.0,
-    "quality": 3,
+    "quality": 0,
+    "showEnemyDeathGrid": true,
     "showDeathGrid": true,
     "showPrefabMesh": true,
     "columnHeightColor": false,
-    "jumpPadRender": 3,
+    "jumpPadRender": 0,
     "hoveredColor3D": {
         "r": 1.0,
         "g": 0.5,
@@ -34,8 +35,8 @@
     },
     "ghostingColor3D": {
         "r": 1.0,
-        "g": 0.8274999856948853,
-        "b": 0.0,
+        "g": 1.0,
+        "b": 1.0,
         "a": 1.0
     },
     "errorColor3D": {

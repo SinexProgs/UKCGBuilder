@@ -11,6 +11,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using HotkeyEnum;
+using SinexProgs.Helpers;
 
 [HotkeyEnum("HotkeyEnum")]
 public static class Hotkeys
@@ -172,8 +173,8 @@ public static class Hotkeys
         }
     }
     
-    private static Binding WithAlt(this Binding bind, KeyCode altkey1 = KeyCode.None, KeyCode altkey2 = KeyCode.None,
-        KeyCode altkey3 = KeyCode.None)
+    private static Binding WithAlt(this Binding bind, 
+        KeyCode altkey1 = KeyCode.None, KeyCode altkey2 = KeyCode.None, KeyCode altkey3 = KeyCode.None)
     {
         bind.altKeys = new Keys(altkey1, altkey2, altkey3);
         bind.SetOriginalAltKeys(bind.altKeys);
@@ -186,13 +187,13 @@ public static class AdvancedHotkeys
     // Property getters
     // Editor Viewport Keys
     public static int HeightChange =>
-        Mathf.RoundToInt(Hotkeys.RaiseHeight.GetValueDown() - Hotkeys.LowerHeight.GetValueDown());
+        Mathf.RoundToInt(Hotkeys.RaiseHeight.GetValueDownRepeated() - Hotkeys.LowerHeight.GetValueDownRepeated());
 
     public static int HeightStepChange { get
     {
         int change = 0;
-        if (Hotkeys.IncreaseHeightStep.IsDown()) change++;
-        if (Hotkeys.DecreaseHeightStep.IsDown()) change--;
+        if (Hotkeys.IncreaseHeightStep.IsDownRepeated()) change++;
+        if (Hotkeys.DecreaseHeightStep.IsDownRepeated()) change--;
         return change;
     } }
     
@@ -213,19 +214,34 @@ public static class AdvancedHotkeys
     // Editor Viewport Keys
     public static void SetEditorMode(ref EditorMode mode)
     {
-        if (Hotkeys.SwitchToHeightMode.IsDown())
+        EditorMode setMode = (EditorMode)(-1);
+        if (Hotkeys.SwitchToHeightMode.IsDown()) setMode = EditorMode.Height;
+        if (Hotkeys.SwitchToPrefabMode.IsDown()) setMode = EditorMode.Prefab;
+        if (Hotkeys.SwitchToImmersiveMode.IsDown()) setMode = EditorMode.Immersive;
+
+        if (setMode >= 0)
         {
-            var curGO = EventSystem.current.currentSelectedGameObject;
-            if (!curGO || !curGO.TryGetComponent<InputField>(out var _))
-                mode = EditorMode.Height;
-            return;
+            if (UsefulFunctions.IsUIInputSelected())
+                mode = setMode;
         }
-        if (Hotkeys.SwitchToPrefabMode.IsDown())
+    }
+    
+    public static void SetBrush(ref SelectionDrag brush)
+    {
+        SelectionDrag setBrush = (SelectionDrag)(-1);
+        if (Hotkeys.SwitchToBrush.IsDown()) setBrush = SelectionDrag.Brush;
+        if (Hotkeys.SwitchToInvertBrush.IsDown()) setBrush = SelectionDrag.InvertBrush;
+        if (Hotkeys.SwitchToFillRect.IsDown()) setBrush = SelectionDrag.FillRect;
+        if (Hotkeys.SwitchToOutlineRect.IsDown()) setBrush = SelectionDrag.OutlineRect;
+        if (Hotkeys.SwitchToFillCircle.IsDown()) setBrush = SelectionDrag.FillCircle;
+        if (Hotkeys.SwitchToOutlineCircle.IsDown()) setBrush = SelectionDrag.OutlineCircle;
+        if (Hotkeys.SwitchToLine.IsDown()) setBrush = SelectionDrag.Line;
+        if (Hotkeys.SwitchToFloodFill.IsDown()) setBrush = SelectionDrag.FloodFill;
+
+        if (setBrush >= 0)
         {
-            var curGO = EventSystem.current.currentSelectedGameObject;
-            if (!curGO || !curGO.TryGetComponent<InputField>(out var _))
-                mode = EditorMode.Prefab;
-            return;
+            if (UsefulFunctions.IsUIInputSelected())
+                brush = setBrush;
         }
     }
 }

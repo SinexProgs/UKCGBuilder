@@ -19,6 +19,7 @@ public class SettingsWindow : MonoBehaviour
     [Header("Visual Tab")]
     public Dropdown qualityDropdown;
     public Toggle bigCrosshairToggle;
+    public Toggle showEnemyDeathGridToggle;
     public Toggle showDeathGridToggle;
     public Toggle showPrefabMeshToggle;
     public Toggle columnHeightColorToggle;
@@ -102,6 +103,7 @@ public class SettingsWindow : MonoBehaviour
 
         qualityDropdown.onValueChanged.AddListener(x => GetContainer().quality = x);
         bigCrosshairToggle.onValueChanged.AddListener(x => GetContainer().bigCrosshair = x);
+        showEnemyDeathGridToggle.onValueChanged.AddListener(x => GetContainer().showEnemyDeathGrid = x);
         showDeathGridToggle.onValueChanged.AddListener(x => GetContainer().showDeathGrid = x);
         showPrefabMeshToggle.onValueChanged.AddListener(x => GetContainer().showPrefabMesh = !x); // Inversed toggle to use simpler name
         columnHeightColorToggle.onValueChanged.AddListener(x => GetContainer().columnHeightColor = x);
@@ -172,6 +174,7 @@ public class SettingsWindow : MonoBehaviour
 
         qualityDropdown.value = settings.quality;
         bigCrosshairToggle.isOn = settings.bigCrosshair;
+        showEnemyDeathGridToggle.isOn = settings.showEnemyDeathGrid;
         showDeathGridToggle.isOn = settings.showDeathGrid;
         showPrefabMeshToggle.isOn = !settings.showPrefabMesh; // Inversed toggle to use simpler name
         columnHeightColorToggle.isOn = settings.columnHeightColor;

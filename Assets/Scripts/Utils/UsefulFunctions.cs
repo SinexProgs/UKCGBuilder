@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace SinexProgs.Helpers
 {
@@ -133,6 +134,12 @@ namespace SinexProgs.Helpers
                     return true;
             }
             return false;
+        }
+        
+        public static bool IsUIInputSelected()
+        {
+            GameObject curGO = EventSystem.current.currentSelectedGameObject;
+            return !curGO || !curGO.TryGetComponent(out InputField _);
         }
 
         public static int SetBit(int value, bool bitval, int bitpos)

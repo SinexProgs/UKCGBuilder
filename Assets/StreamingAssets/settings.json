@@ -5,11 +5,12 @@
         "x": 1920,
         "y": 1080
     },
-    "fullscreen": false,
+    "fullscreen": true,
     "bigCrosshair": false,
     "uiScalingMode": 1,
     "uiScalingFactor": 1.0,
     "quality": 0,
+    "showEnemyDeathGrid": true,
     "showDeathGrid": true,
     "showPrefabMesh": true,
     "columnHeightColor": false,

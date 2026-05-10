@@ -8,12 +8,14 @@ using UnityEngine.UI;
 public class UIControlsBuilder : MonoBehaviour
 {
     public UIBindingLine template;
-    public Text header;
+    public UIBindingHeader header;
     public GameObject space;
+    public UIBindingGroup headerSubContainer;
     
     void Awake()
     {
         int oddCounter = 0;
+        Transform lastContainer = transform.parent;
         for (Hotkey i = Hotkey.None + 1; i < Hotkey.Length; i++)
         {
             string headerValue = i.GetHeader();
@@ -24,7 +26,7 @@ public class UIControlsBuilder : MonoBehaviour
                 {
                     if (headerValue[j] == '\n')
                     {
-                        Instantiate(space, transform.parent);
+                        Instantiate(space, lastContainer);
                         continue;
                     }
 
@@ -41,11 +43,14 @@ public class UIControlsBuilder : MonoBehaviour
                     
                     string headerText = headerValue.Substring(start, end - start);
                     
-                    Text headerInstance = Instantiate(header, transform.parent);
-                    headerInstance.text = $"=== {headerText.ToUpper()} ===";
+                    UIBindingHeader headerInstance = Instantiate(header, transform.parent);
+                    headerInstance.text.text = $"=== {headerText.ToUpper()} ===";
+                    /*UIBindingGroup groupInstance = Instantiate(headerSubContainer, transform.parent);
+                    lastContainer = groupInstance.transform;
+                    headerInstance.SetGroup(groupInstance);*/
                 }
             }
-            UIBindingLine line = Instantiate(template, transform.parent);
+            UIBindingLine line = Instantiate(template, lastContainer);
             Binding binding = i.GetBinding();
             line.SetBinding(binding, binding.name, (oddCounter++) % 2 == 1);
             line.gameObject.name = i + "BindText";
@@ -53,6 +58,7 @@ public class UIControlsBuilder : MonoBehaviour
         Destroy(template.gameObject);
         Destroy(header.gameObject);
         Destroy(space);
+        Destroy(headerSubContainer.gameObject);
         Destroy(gameObject);
     }
 }

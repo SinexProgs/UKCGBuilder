@@ -8,5 +8,5 @@ public class RotateWithCameraY : MonoBehaviour
 
     void Awake() => _transform = transform;
     
-    void Update() => _transform.rotation = Camera3DController.flatRotation;
+    void LateUpdate() => _transform.rotation = Camera3DController.flatRotation;
 }

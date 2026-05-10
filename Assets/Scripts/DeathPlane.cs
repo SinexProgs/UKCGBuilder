@@ -5,6 +5,7 @@ using UnityEngine;
 public class DeathPlane : MonoBehaviour
 {
     public GameObject deathPlane;
+    public bool isEnemy;
     
     void Start()
     {
@@ -15,16 +16,17 @@ public class DeathPlane : MonoBehaviour
     void Update()
     {
         var settings = SettingsManager.settings;
-        if (settings.showDeathGrid != prevShowDeathGrid)
+        bool show = isEnemy ? settings.showEnemyDeathGrid : settings.showDeathGrid;
+        if (show != prevShowDeathGrid)
         {
-            prevShowDeathGrid = settings.showDeathGrid;
+            prevShowDeathGrid = show;
             UpdateState();
         }
     }
 
     void UpdateState(SettingsContainer settings)
     {
-        deathPlane.SetActive(settings.showDeathGrid);
+        deathPlane.SetActive(isEnemy ? settings.showEnemyDeathGrid : settings.showDeathGrid);
     }
 
     void UpdateState() => UpdateState(SettingsManager.settings);

@@ -11,11 +11,11 @@ public class SwitchIfWebGL : MonoBehaviour
     void Awake()
     {
         #if UNITY_WEBGL && !UNITY_EDITOR
-        normalGO.SetActive(false);
-        webGLGO.SetActive(true);
+        normalGO?.SetActive(false);
+        webGLGO?.SetActive(true);
         #else
-        normalGO.SetActive(true);
-        webGLGO.SetActive(false);
+        normalGO?.SetActive(true);
+        webGLGO?.SetActive(false);
         #endif
         Destroy(this);
     }

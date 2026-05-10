@@ -11,6 +11,7 @@ namespace Editor
         [DidReloadScripts]
         private static void SyncHotkeyValues()
         {
+            // holy hack...
             var windows = Object.FindObjectsByType<WindowBase>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             var hKTexts = Object.FindObjectsByType<HotkeyKeysText>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             var hKTooltipTriggers = Object.FindObjectsByType<HotkeyKeysTooltipTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None);
@@ -20,18 +21,18 @@ namespace Editor
             var ctxMenuCatalogs = Object.FindObjectsByType<ContextMenuCatalog>(FindObjectsInactive.Include, FindObjectsSortMode.None);
 
             foreach (var comp in windows) SyncField(ref comp.hotkey);
-            foreach (var comp in hKTexts) SyncField(ref comp.hotkey);
-            foreach (var comp in hKTooltipTriggers) SyncField(ref comp.hotkey);
+            foreach (var comp in hKTexts) SyncFieldP(ref comp.hotkeyAndParams);
+            foreach (var comp in hKTooltipTriggers) SyncFieldP(ref comp.hotkeyAndParams);
             foreach (var comp in multiHKTooltipTriggers)
             {
-                for (int i = 0; i < comp.hotkeys.Length; i++)
-                    SyncField(ref comp.hotkeys[i]);
+                for (int i = 0; i < comp.hotkeysAndParams.Length; i++)
+                    SyncFieldP(ref comp.hotkeysAndParams[i]);
             }
-            foreach (var comp in hKFormatTexts) SyncField(ref comp.hotkey);
+            foreach (var comp in hKFormatTexts) SyncFieldP(ref comp.hotkeyAndParams);
             foreach (var comp in multiHKFormatTexts)
             {
-                for (int i = 0; i < comp.hotkeys.Length; i++)
-                    SyncField(ref comp.hotkeys[i]);
+                for (int i = 0; i < comp.hotkeysAndParams.Length; i++)
+                    SyncFieldP(ref comp.hotkeysAndParams[i]);
             }
             foreach (var comp in ctxMenuCatalogs)
             {
@@ -53,6 +54,17 @@ namespace Editor
                     if (Hotkey.TryParse(EditorPrefs.GetString(keyName), false, out Hotkey prevHotkey))
                     {
                         field = prevHotkey;
+                    }
+                }
+            }
+            void SyncFieldP(ref HotkeyTextParams field)
+            {
+                string keyName = "UKCGBuilderHotkeys_" + (int)field.hotkey;
+                if (EditorPrefs.HasKey(keyName))
+                {
+                    if (Hotkey.TryParse(EditorPrefs.GetString(keyName), false, out Hotkey prevHotkey))
+                    {
+                        field.hotkey = prevHotkey;
                     }
                 }
             }
