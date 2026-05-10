@@ -5,7 +5,6 @@ Shader "UKCGBuilder/Enemy Shader"
     Properties
     {
         _MainTex ("Texture", 2D) = "white"
-        [Toggle(VERTEX_LIGHTING)] _VertexLighting ("Enable Vertex Lighting", Float) = 0
         [PerRendererData]_Hovered("Hovered", Float) = 0
         [PerRendererData]_Selected("Selected", Float) = 0
         [PerRendererData]_NegSelected("Negative Selected", Float) = 0
@@ -17,7 +16,6 @@ Shader "UKCGBuilder/Enemy Shader"
         Tags
         {
             "RenderType"="Opaque"
-            "LightMode"="Vertex"
         }
         LOD 100
 
@@ -49,7 +47,6 @@ Shader "UKCGBuilder/Enemy Shader"
                 float2 uv : TEXCOORD0;
                 UNITY_FOG_COORDS(1)
                 float4 vertex : SV_POSITION;
-                fixed3 lightColor : COLOR;
 				UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -71,11 +68,6 @@ Shader "UKCGBuilder/Enemy Shader"
 				UNITY_TRANSFER_INSTANCE_ID(v, o);
                 o.vertex = UnityObjectToClipPos(v.vertex);
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex);
-                #ifdef VERTEX_LIGHTING
-                o.lightColor = ShadeVertexLightsUKCG(v.vertex, v.normal);
-                #else
-                o.lightColor = 0;
-                #endif
                 UNITY_TRANSFER_FOG(o,o.vertex);
                 return o;
             }
@@ -85,9 +77,6 @@ Shader "UKCGBuilder/Enemy Shader"
 				UNITY_SETUP_INSTANCE_ID(i);
                 // sample the texture
                 fixed4 tex = tex2D(_MainTex, i.uv);
-                #ifdef VERTEX_LIGHTING
-                tex.rgb *= i.lightColor;
-                #endif
                 fixed4 col = FinalColor(tex);
                 // apply fog
                 UNITY_APPLY_FOG(i.fogCoord, col);

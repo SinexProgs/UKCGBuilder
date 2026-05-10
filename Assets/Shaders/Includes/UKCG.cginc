@@ -1,4 +1,4 @@
-#pragma shader_feature VERTEX_LIGHTING
+#pragma shader_feature VERTEX_LIGHTING _
 #pragma multi_compile_vertex VERTEX_LIGHTS_ULTRA VERTEX_LIGHTS_HIGH VERTEX_LIGHTS_MEDIUM VERTEX_LIGHTS_LOW
 #if defined(VERTEX_LIGHTS_LOW)
 #define VERTEX_LIGHTS 1

@@ -13728,7 +13728,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abe02588cca16964c8571b21eefea5d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  text: Graphics quality. Mostly just affects the lighting from the jump pads.
+  text: Graphics quality. Barely affects anything.
   tooltipPositioningType: 1
   offset: {x: 0, y: 0, z: 0}
   delayField: 0.5
@@ -17775,7 +17775,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 1899, y: -16}
-  m_SizeDelta: {x: 0, y: 35}
+  m_SizeDelta: {x: 10, y: 35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &501842524
 MonoBehaviour:
@@ -22725,7 +22725,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 1841, y: -16}
-  m_SizeDelta: {x: 0, y: 35}
+  m_SizeDelta: {x: 10, y: 35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &597274624
 MonoBehaviour:
@@ -28105,7 +28105,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 1758, y: -16}
-  m_SizeDelta: {x: 0, y: 35}
+  m_SizeDelta: {x: 60, y: 35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &718569460
 MonoBehaviour:
