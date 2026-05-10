@@ -1,9 +1,9 @@
 {
     "view3D": true,
     "heightStep": 1,
-    "selectionDrag": 0,
+    "selectionDrag": 7,
     "editorMode": 1,
-    "selectedPrefab": 48,
+    "selectedPrefab": 74,
     "prefabFilterFlag": 31,
     "showHeightNum": false,
     "alwaysShowAxes": false,

@@ -11,7 +11,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: e890f24764526b9468b2afa4ce3d91c9, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - VERTEX_LIGHTING
   m_InvalidKeywords:
   - _EMISSION
   - _GLOSSYREFLECTIONS_OFF
@@ -55,7 +56,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 036d1bd580161f944bb2a11d4757376f, type: 3}
+        m_Texture: {fileID: 2800000, guid: 6642c8f09ebbdee46ab24f257cb3855e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -96,6 +97,7 @@ Material:
     - _SpecularHighlights: 0
     - _SrcBlend: 1
     - _UVSec: 0
+    - _VertexLighting: 1
     - _ZWrite: 1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}

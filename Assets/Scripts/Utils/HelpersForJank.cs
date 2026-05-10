@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 namespace SinexProgs.Helpers
@@ -20,6 +21,13 @@ namespace SinexProgs.Helpers
             return new Vector2Int(res.width, res.height);
         }
 
+        public static void SetEnabled(this in GlobalKeyword kw, bool enabled)
+        {
+            if (enabled)
+                Shader.EnableKeyword(kw);
+            else
+                Shader.DisableKeyword(kw);
+        }
         #endregion
     }
 }

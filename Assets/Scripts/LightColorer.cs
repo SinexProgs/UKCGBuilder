@@ -20,7 +20,7 @@ public class LightColorer : MonoBehaviour
     {
         if (wave)
         {
-            float intensity = Mathf.Lerp(0.25f, 1f, Mathf.Sin(Time.timeSinceLevelLoad * 15f) / 2f + 0.5f) * startIntensity;
+            float intensity = Mathf.Lerp(0.25f, 1f, Mathf.Sin(Time.timeSinceLevelLoad * (3f * 3.5f)) / 2f + 0.5f) * startIntensity;
             _light.intensity = intensity;
         }
     }

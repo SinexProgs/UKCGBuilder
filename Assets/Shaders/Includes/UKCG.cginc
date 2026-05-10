@@ -1,3 +1,17 @@
+#pragma shader_feature VERTEX_LIGHTING
+#pragma multi_compile_vertex VERTEX_LIGHTS_ULTRA VERTEX_LIGHTS_HIGH VERTEX_LIGHTS_MEDIUM VERTEX_LIGHTS_LOW
+#if defined(VERTEX_LIGHTS_LOW)
+#define VERTEX_LIGHTS 1
+#elif defined(VERTEX_LIGHTS_MEDIUM)
+#define VERTEX_LIGHTS 2
+#elif defined(VERTEX_LIGHTS_HIGH)
+#define VERTEX_LIGHTS 4
+#elif defined(VERTEX_LIGHTS_ULTRA)
+#define VERTEX_LIGHTS 8
+#else
+#define VERTEX_LIGHTS 0
+#endif
+
 #define SQR(x) ((x) * (x))
 
 float _Hovered;
@@ -166,4 +180,39 @@ fixed4 GetStairBuilderArrow(float2 position)
     float arrowAlpha = lerp(fillAlpha, outlineAlpha, arrowOutline);
     float arrow = arrowAlpha * arrowMCDF.z * sine * _StairBuilderState.x;
     return arrow * SQR(_StairBuilderArrowColor);
+}
+
+#include "UnityCG.cginc"
+float3 ShadeVertexLightsUKCG(float4 vertex, float3 normal)
+{
+    #ifndef VERTEX_LIGHTING
+    return 1.0;
+    #endif 
+    
+    float3 viewpos = UnityObjectToViewPos(vertex.xyz);
+    float3 viewN = normalize(mul((float3x3)UNITY_MATRIX_IT_MV, normal));
+
+    float3 lightColor = UNITY_LIGHTMODEL_AMBIENT.xyz;
+    for (int i = 0; i < VERTEX_LIGHTS; i++) 
+    {
+        float3 toLight = unity_LightPosition[i].xyz - viewpos.xyz * unity_LightPosition[i].w;
+        float lengthSq = dot(toLight, toLight);
+
+        // don't produce NaNs if some vertex position overlaps with the light
+        lengthSq = max(lengthSq, 0.000001);
+
+        toLight *= rsqrt(lengthSq);
+
+        float atten = 1.0 / (1.0 + lengthSq * unity_LightAtten[i].z);
+        /*if (spotLight)
+        {
+            float rho = max (0, dot(toLight, unity_SpotDirection[i].xyz));
+            float spotAtt = (rho - unity_LightAtten[i].x) * unity_LightAtten[i].y;
+            atten *= saturate(spotAtt);
+        }*/
+
+        float diff = max(0, dot (viewN, toLight));
+        lightColor += unity_LightColor[i].rgb * (diff * atten);
+    }
+    return lightColor;
 }

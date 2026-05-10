@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using SinexProgs.Helpers;
 using UKCGBuilderSourceGenerators.Attributes;
 using UnityEngine;
 using UnityEngine.Events;
@@ -22,7 +23,14 @@ public class SettingsManager : MonoBehaviour
     void Awake()
     {
         instance = this;
+        
         columnHeightColorKW = GlobalKeyword.Create("COLUMN_HEIGHTCOLOR");
+        
+        vertexLightsLowKW = GlobalKeyword.Create("VERTEX_LIGHTS_LOW");
+        vertexLightsMediumKW = GlobalKeyword.Create("VERTEX_LIGHTS_MEDIUM");
+        vertexLightsHighKW = GlobalKeyword.Create("VERTEX_LIGHTS_HIGH");
+        vertexLightsUltraKW = GlobalKeyword.Create("VERTEX_LIGHTS_ULTRA");
+        
         onSettingsLoaded.AddListener(UpdateShaderProperties);
         LoadSettings();
         LoadValues();
@@ -45,6 +53,12 @@ public class SettingsManager : MonoBehaviour
     static int errorColorPropID = Shader.PropertyToID("_ErrorColor");
 
     static GlobalKeyword columnHeightColorKW;
+    
+    static GlobalKeyword vertexLightsLowKW;
+    static GlobalKeyword vertexLightsMediumKW;
+    static GlobalKeyword vertexLightsHighKW;
+    static GlobalKeyword vertexLightsUltraKW;
+    
     public void UpdateShaderProperties(SettingsContainer settings)
     {
         // Colors
@@ -56,6 +70,12 @@ public class SettingsManager : MonoBehaviour
         
         // Keywords
         Shader.SetKeyword(columnHeightColorKW, settings.columnHeightColor);
+        
+        // Quality Keywords
+        vertexLightsLowKW.SetEnabled(settings.quality == 0);
+        vertexLightsMediumKW.SetEnabled(settings.quality == 1);
+        vertexLightsHighKW.SetEnabled(settings.quality == 2);
+        vertexLightsUltraKW.SetEnabled(settings.quality == 3);
     }
 
     const string fileName = "settings.json";
