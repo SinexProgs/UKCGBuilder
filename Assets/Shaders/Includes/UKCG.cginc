@@ -193,7 +193,7 @@ float3 ShadeVertexLightsUKCG(float4 vertex, float3 normal)
     float3 viewN = normalize(mul((float3x3)UNITY_MATRIX_IT_MV, normal));
 
     float3 lightColor = UNITY_LIGHTMODEL_AMBIENT.xyz;
-    for (int i = 0; i < VERTEX_LIGHTS; i++) 
+    [unroll] for (int i = 0; i < VERTEX_LIGHTS; i++) 
     {
         float3 toLight = unity_LightPosition[i].xyz - viewpos.xyz * unity_LightPosition[i].w;
         float lengthSq = dot(toLight, toLight);

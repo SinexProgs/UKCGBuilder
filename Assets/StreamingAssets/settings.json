@@ -14,7 +14,7 @@
     "showDeathGrid": true,
     "showPrefabMesh": true,
     "columnHeightColor": false,
-    "jumpPadRender": 1,
+    "jumpPadRender": 3,
     "hoveredColor3D": {
         "r": 1.0,
         "g": 0.5,
