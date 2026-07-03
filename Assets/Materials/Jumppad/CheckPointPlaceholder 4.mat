@@ -88,6 +88,7 @@ Material:
     - _Selected: 0
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
+    - _SquaredColor: 0
     - _SrcBlend: 1
     - _UVSec: 0
     - _VertexWarpScale: 1

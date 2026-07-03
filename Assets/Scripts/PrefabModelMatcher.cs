@@ -10,6 +10,7 @@ public class PrefabModelMatcher : MonoBehaviour
     public GameObject jumpPadLight;
     public GameObject jumpPadParticles1;
     public GameObject jumpPadParticles2;
+    public GameObject jumpPadGlow;
 
     void Start()
     {
@@ -33,6 +34,7 @@ public class PrefabModelMatcher : MonoBehaviour
         bool particles = render == JumpPadRender.ParticlesOnly || render == JumpPadRender.LightNParticles;
         jumpPadParticles1.SetActive(particles);
         jumpPadParticles2.SetActive(particles);
+        jumpPadGlow.SetActive(particles);
     }
 
     public void UpdateModel(SettingsContainer settings)

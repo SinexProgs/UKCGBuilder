@@ -118,10 +118,12 @@ namespace SinexProgs.Helpers.Color
             if (ignoreAlpha) return Mathf.Min(Mathf.Min(color.r, color.g), color.b);
             return Mathf.Min(Mathf.Min(Mathf.Min(color.r, color.g), color.b), color.a);
         }
-        public static Color Abs(this Color color) => new Color(Mathf.Abs(color.r), Mathf.Abs(color.g), Mathf.Abs(color.b), Mathf.Abs(color.a));
-        public static Color Sign(this Color color) => new Color(Mathf.Sign(color.r), Mathf.Sign(color.g), Mathf.Sign(color.b), Mathf.Sign(color.a));
+        public static Color Abs(this Color color) => new(Mathf.Abs(color.r), Mathf.Abs(color.g), Mathf.Abs(color.b), Mathf.Abs(color.a));
+        public static Color Sign(this Color color) => new(Mathf.Sign(color.r), Mathf.Sign(color.g), Mathf.Sign(color.b), Mathf.Sign(color.a));
         public static void Invert(this ref Color color) { color.r = 1f - color.r; color.g = 1f - color.g; color.b = 1f - color.b; }
-        public static Color Inverted(this Color color) => new Color(1f - color.r, 1f - color.g, 1f - color.b, color.a);
+        public static Color Inverted(this Color color) => new(1f - color.r, 1f - color.g, 1f - color.b, color.a);
+        public static Color Squared(this Color color) => new(color.r * color.r, color.g * color.g, color.b * color.b, color.a);
+        public static Color Sqrted(this Color color) => new(Mathf.Sqrt(color.r), Mathf.Sqrt(color.g), Mathf.Sqrt(color.b), color.a);
         #endregion
     }
 }

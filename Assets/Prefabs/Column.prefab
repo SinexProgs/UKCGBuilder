@@ -367,6 +367,7 @@ MonoBehaviour:
   jumpPadLight: {fileID: 1183681760117124181}
   jumpPadParticles1: {fileID: 1183716634588956140}
   jumpPadParticles2: {fileID: 1182852933772162231}
+  jumpPadGlow: {fileID: 7940983107234767169}
 --- !u!1001 &43436907083864237
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -613,6 +614,11 @@ GameObject:
 --- !u!1 &6787803627025883021 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5646866953316122493, guid: ce88377f1ece0b445ab91ba5e53b12fc, type: 3}
+  m_PrefabInstance: {fileID: 1184073951042658544}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7940983107234767169 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9104773130260038065, guid: ce88377f1ece0b445ab91ba5e53b12fc, type: 3}
   m_PrefabInstance: {fileID: 1184073951042658544}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1195792119310635211

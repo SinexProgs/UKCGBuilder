@@ -38,6 +38,7 @@ public class ColumnData : MonoBehaviour
     private Renderer hideousRenderer;
     private Renderer hideousBoundsRenderer;
     private Renderer jumpPadRenderer;
+    private Renderer jumpPadGlowRenderer;
     private Renderer jumpPadBoundsRenderer;
     //private ParticleSystem jumpPadParticle;
     private ParticleSystemRenderer jumpPadParticleRenderer;
@@ -71,8 +72,9 @@ public class ColumnData : MonoBehaviour
         hideousBoundsRenderer = tempRenderers[1];
         tempRenderers = jumpPadPrefab.GetComponentsInChildren<MeshRenderer>();
         jumpPadRenderer = tempRenderers[0];
+        jumpPadGlowRenderer = tempRenderers[1];
         jumpPadParticleRenderer = jumpPadPrefab.GetComponentInChildren<ParticleSystemRenderer>();
-        jumpPadBoundsRenderer = tempRenderers[1];
+        jumpPadBoundsRenderer = tempRenderers[2];
         tempRenderers = null;
         jumpPadLight = jumpPadPrefab.GetComponentInChildren<LightColorer>();
         /*(jumpPadRenderer = jumpPadPrefab.GetComponentInChildren<Renderer>();
@@ -827,13 +829,14 @@ public class ColumnData : MonoBehaviour
         hideousRenderer.SetPropertyBlock(propertyBlock);
         hideousBoundsRenderer.SetPropertyBlock(propertyBlock);
         jumpPadRenderer.SetPropertyBlock(propertyBlock);
+        jumpPadGlowRenderer.SetPropertyBlock(propertyBlock);
         jumpPadParticleRenderer.SetPropertyBlock(propertyBlock);
         jumpPadBoundsRenderer.SetPropertyBlock(propertyBlock);
         jumpPadLight.SetPropertyBlock(propertyBlock);
     }
 
-    Color MakeBrighter(Color color)
+    Color MakeBrighter(Color color, float brightness = 0.125f)
     {
-        return Color.Lerp(color, Color.white, 0.125f);
+        return Color.Lerp(color, Color.white, brightness);
     }
 }

@@ -50,9 +50,9 @@ float GetHighlightSine()
 
 fixed4 GetEmission(float sine)
 {
-    float4 hovEmis = SQR(_HoverColor) * sine * _Hovered;
-    float4 selEmis = lerp(SQR(_SelectColor), SQR(_NegSelectColor), _NegSelected) * sine * (_Selected || _NegSelected);
-    return hovEmis + selEmis;
+    float4 hovEmis = SQR(_HoverColor) * _Hovered;
+    float4 selEmis = lerp(SQR(_SelectColor), SQR(_NegSelectColor), _NegSelected) * (_Selected || _NegSelected);
+    return (hovEmis + selEmis) * sine;
 }
 fixed4 GetEmission()
 {
@@ -68,9 +68,9 @@ fixed4 GetEmissionNoSine()
 
 fixed4 GetEmissionClamped(float sine)
 {
-    float4 hovEmis = SQR(_HoverColor) * sine *_Hovered;
-    float4 selEmis = lerp(SQR(_SelectColor), SQR(_NegSelectColor), _NegSelected) * sine * (_Selected || _NegSelected);
-    return saturate(hovEmis + selEmis);
+    float4 hovEmis = SQR(_HoverColor) *_Hovered;
+    float4 selEmis = lerp(SQR(_SelectColor), SQR(_NegSelectColor), _NegSelected) * (_Selected || _NegSelected);
+    return saturate(hovEmis + selEmis) * sine;
 }
 fixed4 GetEmissionClamped()
 {
@@ -84,27 +84,37 @@ fixed4 GetEmissionClampedNoSine()
     return saturate(hovEmis + selEmis);
 }
 
-
 fixed4 GetGhostEmission(float sine)
 {
     float4 ghostEmis = SQR(_GhostingColor) * sine;
     ghostEmis.a = 1.;
     return ghostEmis;
 }
-
+fixed4 GetGhostedColor(fixed4 col, float sine)
+{
+    fixed grayscale = lerp(kMinHighlight, kMaxHighlight, Grayscale(col.rgb * col.a));
+    fixed4 ghostCol = fixed4(grayscale, grayscale, grayscale, 1.) * GetGhostEmission(sine);
+    return ghostCol;
+}
 
 fixed4 FinalColor(fixed4 col)
 {
     float sine = GetHighlightSine();
     fixed4 regCol = col + GetEmission(sine);
-    fixed grayscale = lerp(kMinHighlight, kMaxHighlight, Grayscale(col.rgb * col.a));
-    fixed4 ghostCol = fixed4(grayscale, grayscale, grayscale, 1.) * GetGhostEmission(sine);
+    fixed4 ghostCol = GetGhostedColor(col, sine);
     return lerp(regCol, ghostCol, _Ghosting);
 }
 fixed4 FinalColorClamped(fixed4 col)
 {
     float sine = GetHighlightSine();
     fixed4 regCol = col + GetEmissionClamped(sine);
+    fixed4 ghostCol = GetGhostedColor(col, sine);
+    return lerp(regCol, ghostCol, _Ghosting);
+}
+fixed4 FinalColorClampedTransparent(fixed4 col)
+{
+    float sine = GetHighlightSine();
+    fixed3 regCol = col.rgb + GetEmissionClamped(sine);
     fixed grayscale = lerp(kMinHighlight, kMaxHighlight, Grayscale(col.rgb * col.a));
     fixed4 ghostCol = fixed4(grayscale, grayscale, grayscale, 1.) * GetGhostEmission(sine);
     return lerp(regCol, ghostCol, _Ghosting);
@@ -133,6 +143,7 @@ fixed4 BrightColor(fixed4 col)
     return col + 0.25;
 }
 
+// hacky shit for jumppad particles
 float4 FinalColorParticle(fixed4 col, fixed4 colorMult)
 {
     float sine = GetHighlightSine() * 2.;

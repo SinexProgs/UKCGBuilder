@@ -21,7 +21,7 @@ Shader "UKCGBuilder/Enemy Bounds Shader" {
         LOD 100
 
         Blend OneMinusDstColor One
-        //ZWrite Off
+        ZWrite Off
         //ZTest LEqual
         //ColorMask RGB
 
@@ -60,22 +60,25 @@ Shader "UKCGBuilder/Enemy Bounds Shader" {
                     UNITY_SETUP_INSTANCE_ID(v);
                     UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                     o.vertex = UnityObjectToClipPos(v.vertex);
-                    o.color = v.color;
+                    //o.color = v.color;
                     UNITY_TRANSFER_FOG(o,o.vertex);
+                    
+                    fixed4 col = UNITY_ACCESS_INSTANCED_PROP(Props, _Color) * v.color;
+                    UNITY_APPLY_FOG(i.fogCoord, col);
+                    col.rgb *= col.a;
+                    //col.rgb += 0.2;
+                    #ifdef SQUARE_COLOR
+                    col *= col;
+                    #endif
+                    //UNITY_OPAQUE_ALPHA(col.a);
+                    o.color = FinalColorClamped(col);
                     return o;
                 }
 
                 fixed4 frag(v2f i) : SV_Target
                 {
-                    UNITY_SETUP_INSTANCE_ID(i);
-                    fixed4 col = UNITY_ACCESS_INSTANCED_PROP(Props, _Color) * i.color;
-                    UNITY_APPLY_FOG(i.fogCoord, col);
-                    col.rgb *= col.a;
-                    #ifdef SQUARE_COLOR
-                    col *= col;
-                    #endif
                     //UNITY_OPAQUE_ALPHA(col.a);
-                    return FinalColorClamped(col);
+                    return i.color;
                 }
             ENDCG
         }

@@ -5,6 +5,7 @@ Shader "UKCGBuilder/Enemy Shader Lit"
     Properties
     {
         _MainTex ("Texture", 2D) = "white"
+        [Toggle(VERTEX_COLOR_AS_LIGHT_MODE)] _VertexColorAsLightMode("Vertex Color As Local Light Mode", Float) = 0
         [PerRendererData]_Hovered("Hovered", Float) = 0
         [PerRendererData]_Selected("Selected", Float) = 0
         [PerRendererData]_NegSelected("Negative Selected", Float) = 0
@@ -29,8 +30,8 @@ Shader "UKCGBuilder/Enemy Shader Lit"
             #pragma fragment frag
             // make fog work
             #pragma multi_compile_fog
-
             #pragma multi_compile_instancing
+            #pragma shader_feature_local VERTEX_COLOR_AS_LIGHT_MODE
 
             #include "UnityCG.cginc"
             #include "Includes/UKCG.cginc"
@@ -40,6 +41,7 @@ Shader "UKCGBuilder/Enemy Shader Lit"
                 float4 vertex : POSITION;
                 float2 uv : TEXCOORD0;
                 float3 normal : NORMAL;
+                float4 color : COLOR;
 				UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -71,7 +73,11 @@ Shader "UKCGBuilder/Enemy Shader Lit"
                 o.vertex = UnityObjectToClipPos(v.vertex);
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex);
                 #ifdef VERTEX_LIGHTING
-                o.lightColor = ShadeVertexLightsUKCG(v.vertex, v.normal);
+                    #ifdef VERTEX_COLOR_AS_LIGHT_MODE
+                    o.lightColor = lerp(1, ShadeVertexLightsUKCG(v.vertex, v.normal), v.color.r);
+                    #else
+                    o.lightColor = ShadeVertexLightsUKCG(v.vertex, v.normal);
+                    #endif
                 #else
                 o.lightColor = 0;
                 #endif
