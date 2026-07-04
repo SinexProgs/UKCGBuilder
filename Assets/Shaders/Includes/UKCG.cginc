@@ -90,9 +90,9 @@ fixed4 GetGhostEmission(float sine)
     ghostEmis.a = 1.;
     return ghostEmis;
 }
-fixed4 GetGhostedColor(fixed4 col, float sine)
+fixed4 GetGhostedColor(fixed3 col, float sine)
 {
-    fixed grayscale = lerp(kMinHighlight, kMaxHighlight, Grayscale(col.rgb * col.a));
+    fixed grayscale = lerp(kMinHighlight, kMaxHighlight, Grayscale(col.rgb));
     fixed4 ghostCol = fixed4(grayscale, grayscale, grayscale, 1.) * GetGhostEmission(sine);
     return ghostCol;
 }
@@ -101,23 +101,22 @@ fixed4 FinalColor(fixed4 col)
 {
     float sine = GetHighlightSine();
     fixed4 regCol = col + GetEmission(sine);
-    fixed4 ghostCol = GetGhostedColor(col, sine);
+    fixed4 ghostCol = GetGhostedColor(col.rgb * col.a, sine);
     return lerp(regCol, ghostCol, _Ghosting);
 }
 fixed4 FinalColorClamped(fixed4 col)
 {
     float sine = GetHighlightSine();
     fixed4 regCol = col + GetEmissionClamped(sine);
-    fixed4 ghostCol = GetGhostedColor(col, sine);
+    fixed4 ghostCol = GetGhostedColor(col.rgb * col.a, sine);
     return lerp(regCol, ghostCol, _Ghosting);
 }
-fixed4 FinalColorClampedTransparent(fixed4 col)
+fixed4 FinalColorClampedWithAlpha(fixed4 col)
 {
     float sine = GetHighlightSine();
-    fixed3 regCol = col.rgb + GetEmissionClamped(sine);
-    fixed grayscale = lerp(kMinHighlight, kMaxHighlight, Grayscale(col.rgb * col.a));
-    fixed4 ghostCol = fixed4(grayscale, grayscale, grayscale, 1.) * GetGhostEmission(sine);
-    return lerp(regCol, ghostCol, _Ghosting);
+    fixed4 regCol = col + GetEmissionClamped(sine);
+    fixed4 ghostCol = GetGhostedColor(col, sine);
+    return fixed4(lerp(regCol, ghostCol, _Ghosting).rgb, col.a);
 }
 
 fixed4 FinalColorNoGhost(fixed4 col)

@@ -1,6 +1,7 @@
 {
     "uncappedHeight": false,
     "invertDragSelection": false,
+    "undoRecordSelectionChanges": true,
     "resolution": {
         "x": 1920,
         "y": 1080
@@ -34,9 +35,9 @@
         "a": 1.0
     },
     "ghostingColor3D": {
-        "r": 1.0,
+        "r": 0.0,
         "g": 1.0,
-        "b": 1.0,
+        "b": 0.0,
         "a": 1.0
     },
     "errorColor3D": {

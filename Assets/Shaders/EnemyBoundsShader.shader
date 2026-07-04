@@ -47,7 +47,6 @@ Shader "UKCGBuilder/Enemy Bounds Shader" {
                     fixed4 color : COLOR;
                     UNITY_FOG_COORDS(0)
                     UNITY_VERTEX_OUTPUT_STEREO
-                    UNITY_VERTEX_INPUT_INSTANCE_ID
                 };
 
                 UNITY_INSTANCING_BUFFER_START(Props)
