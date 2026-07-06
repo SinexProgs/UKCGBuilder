@@ -36,6 +36,15 @@ public class ContextMenu : MonoBehaviour, IPointerExitHandler, IPointerEnterHand
         canvasGroup.alpha += 10f * Time.deltaTime;
     }
 
+    void LateUpdate()
+    {
+        if (prevMenuCatalog)
+        {
+            int count = prevMenuCatalog.itemDatas.Count;
+            menuItems[Time.frameCount % count].UpdateInteractableAndChecked();
+        }
+    }
+
     void OnDisable()
     {
         canvasGroup.alpha = 0f;
@@ -64,6 +73,8 @@ public class ContextMenu : MonoBehaviour, IPointerExitHandler, IPointerEnterHand
         
         if (prevMenuCatalog != menuCatalog)
             GenerateMenu(menuCatalog);
+        else
+            UpdateAllItems(menuCatalog);
         
         Open();
         prevMenuCatalog = menuCatalog;
@@ -101,6 +112,14 @@ public class ContextMenu : MonoBehaviour, IPointerExitHandler, IPointerEnterHand
         }
     }
 
+    void UpdateAllItems(ContextMenuCatalog menuCatalog)
+    {
+        for (int i = 0; i < menuCatalog.itemDatas.Count; i++)
+        {
+            menuItems[i].UpdateInteractableAndChecked();
+        }
+    }
+
     public void OnPointerExit(PointerEventData eventData)
     {
         hovered = false;
@@ -126,6 +145,7 @@ public class ContextMenuItemData
     public GetChecked getChecked = new GetChecked();
     public bool invertChecked = false;
     public UnityEvent func;
+    public bool closeMenuOnClick = true;
     public bool includeSeperator;
     public bool excludeFromWebGL;
 }

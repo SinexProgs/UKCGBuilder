@@ -45,7 +45,8 @@ public class ContextMenuItem : MonoBehaviour
     void Execute()
     {
         itemData.func.Invoke();
-        ContextMenu.instance.Close();
+        if (itemData.closeMenuOnClick)
+            ContextMenu.instance.Close();
     }
 
     public void Assign(ContextMenuItemData itemData, int order)
@@ -88,5 +89,11 @@ public class ContextMenuItem : MonoBehaviour
         bool check = false;
         if (itemData.getChecked.target != null) check = itemData.getChecked.Invoke();
         checkmark.SetActive(check);
+    }
+
+    public void UpdateInteractableAndChecked()
+    {
+        UpdateInteractable();
+        UpdateChecked();
     }
 }
