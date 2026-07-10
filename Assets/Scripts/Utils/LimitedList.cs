@@ -23,29 +23,31 @@ public class LimitedList<T>
         List[LastElement] = item;
         if (Count < Capacity)
             Count++;
-        LastElement = (LastElement+1) % Capacity;
+        LastElement = (LastElement + 1) % Capacity;
         if (LastElement == Start)
         {
-            Start = (Start+1) % Capacity;
+            Start = (Start + 1) % Capacity;
         }
     }
     public T GetLast()
     {
-        return List[LastElement - 1];
+        return List[mod(LastElement - 1, Capacity)];
     }
     public void RemoveLast()
     {
         if (IsEmpty) return;
         //List[LastElement] = default;
         LastElement = mod(LastElement - 1, Capacity);
+        List[LastElement] = default;
         if (IsEmpty) { Start = 0; LastElement = 0; }
     }
     public T RemoveAndReturnLast()
     {
         if (IsEmpty) return default;
-        T last = GetLast();
         //List[LastElement] = default;
         LastElement = mod(LastElement - 1, Capacity);
+        T last = List[LastElement];
+        List[LastElement] = default;
         if (IsEmpty) { Start = 0; LastElement = 0; }
         return last;
     }

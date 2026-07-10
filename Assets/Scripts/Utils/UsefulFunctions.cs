@@ -171,13 +171,59 @@ namespace SinexProgs.Helpers
         public static Rect GetLocalRect(RectTransform rectTrans, Transform localTrans)
         {
             Rect rect = rectTrans.rect;
-            RectTransform parent = (RectTransform)rectTrans.parent;
-            rect.min = localTrans.InverseTransformPoint(parent.TransformPoint(rect.min));
-            rect.max = localTrans.InverseTransformPoint(parent.TransformPoint(rect.max));
+            rect.min = localTrans.InverseTransformPoint(rectTrans.TransformPoint(rect.min));
+            rect.max = localTrans.InverseTransformPoint(rectTrans.TransformPoint(rect.max));
             return rect;
         }
+        public static Rect GetLocalRectScaleless(RectTransform rectTrans, Transform localTrans)
+        {
+            Rect rect = rectTrans.rect;
+            Vector2 rectTransPosition = rectTrans.position;
+            rect.min = localTrans.InverseTransformPoint(rectTransPosition + (rect.min));
+            rect.max = localTrans.InverseTransformPoint(rectTransPosition + (rect.max));
+            return rect;
+        }
+        public static void ScaleAround(RectTransform target, Vector3 pivot, Vector3 newScale)
+        {
+            Vector3 targetPosition = target.position;
 
+            Vector3 diff = targetPosition - pivot;
 
+            Vector3 targetLocalScale = target.localScale;
+            Vector3 relativeScaleFactor = new Vector3(newScale.x / targetLocalScale.x, 
+                                                      newScale.y / targetLocalScale.y,
+                                                      newScale.z / targetLocalScale.z);
+
+            Vector3 finalPosition = pivot + Vector3.Scale(diff, relativeScaleFactor);
+
+            target.localScale = newScale;
+            target.localPosition = finalPosition;
+        }
+        public static void ScaleAround(RectTransform target, Vector2 pivot, Vector2 newScale)
+        {
+            Vector2 targetPosition = target.position;
+
+            Vector2 diff = targetPosition - pivot;
+
+            Vector3 targetLocalScale = target.localScale;
+            Vector2 relativeScaleFactor = new Vector2(newScale.x / targetLocalScale.x, 
+                                                      newScale.y / targetLocalScale.y);
+
+            Vector2 finalPosition = pivot + Vector2.Scale(diff, relativeScaleFactor);
+
+            target.localScale = new Vector3(newScale.x, newScale.y, targetLocalScale.z);
+            target.position = finalPosition;
+        }
+
+        public static Vector2 LerpUnclamped(Vector2 a, Vector2 b, Vector2 t)
+        {
+            return new Vector2(Mathf.LerpUnclamped(a.x, b.x, t.x), Mathf.LerpUnclamped(a.y, b.y, t.y));
+        }
+
+        public static Vector2 Lerp(Vector2 a, Vector2 b, Vector2 t)
+        {
+            return new Vector2(Mathf.Lerp(a.x, b.x, t.x), Mathf.Lerp(a.y, b.y, t.y));
+        }
         #endregion
 
         #region Unsafe Functions
@@ -208,6 +254,9 @@ namespace SinexProgs.Helpers
                    other.xMax <= rect.xMax &&
                    other.yMax <= rect.yMax;
         }
+        
+        public static int ToInt(this bool b) => b ? 1 : 0;
+        public static bool ToBool(this int i) => i != 0;
         
         public static Rect InverseTransformRect(this RectTransform transform, Rect rect)
         {

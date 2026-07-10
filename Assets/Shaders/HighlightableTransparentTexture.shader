@@ -24,7 +24,7 @@ Shader "UKCGBuilder/Highlightable Transparent Texture" {
         Blend SrcAlpha OneMinusSrcAlpha
         
         Cull [_Cull]
-        ZTest Off
+        ZWrite Off
         //ColorMask RGB
 
         Pass {
