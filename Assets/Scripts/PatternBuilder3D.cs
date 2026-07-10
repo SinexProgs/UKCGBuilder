@@ -40,7 +40,7 @@ public class PatternBuilder3D : MonoBehaviour
                 CellData curCell = SessionManager.instance.currentPattern[x, correctedY];
                 ColumnData curColumn = columns[x, y];
                 curColumn.cellData = curCell;
-                curColumn.Syncronize();
+                curColumn.Synchronize();
             }
         }
     }
@@ -144,6 +144,7 @@ public class PatternBuilder3D : MonoBehaviour
         {
             columnData.SetSelectedOn();
         }
+        UndoSystem.StartNewRecord();
     }
     public void SetAllUnselected()
     {
@@ -151,6 +152,7 @@ public class PatternBuilder3D : MonoBehaviour
         {
             columnData.SetSelectedOff();
         }
+        UndoSystem.StartNewRecord();
     }
     public void ToggleAllSelected()
     {
@@ -158,6 +160,7 @@ public class PatternBuilder3D : MonoBehaviour
         {
             columnData.ToggleSelected();
         }
+        UndoSystem.StartNewRecord();
     }
     public void CleanupAllStairs()
     {
@@ -167,7 +170,7 @@ public class PatternBuilder3D : MonoBehaviour
             if (columnData.CleanupUnusedStairs()) count++;
         }
         UndoSystem.StartNewRecord();
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
         MessageText.DisplayMessage($"Cleaned up {count.ToString()} unused stairs.");
     }
 
@@ -181,7 +184,7 @@ public class PatternBuilder3D : MonoBehaviour
             }
         }
         UndoSystem.StartNewRecord();
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
     }
     public void FlipY()
     {
@@ -193,7 +196,7 @@ public class PatternBuilder3D : MonoBehaviour
             }
         }
         UndoSystem.StartNewRecord();
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
     }
     public void Rotate90CW()
     {
@@ -206,7 +209,7 @@ public class PatternBuilder3D : MonoBehaviour
         }
         FlipY();
         UndoSystem.StartNewRecord();
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
     }
     public void Rotate90CCW()
     {
@@ -219,7 +222,7 @@ public class PatternBuilder3D : MonoBehaviour
         }
         FlipX();
         UndoSystem.StartNewRecord();
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
     }
     public void Rotate180()
     {
@@ -231,7 +234,7 @@ public class PatternBuilder3D : MonoBehaviour
             }
         }
         UndoSystem.StartNewRecord();
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
     }
     public void MirrorXPos()
     {
@@ -243,7 +246,7 @@ public class PatternBuilder3D : MonoBehaviour
             }
         }
         UndoSystem.StartNewRecord();
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
     }
     public void MirrorXNeg()
     {
@@ -255,7 +258,7 @@ public class PatternBuilder3D : MonoBehaviour
             }
         }
         UndoSystem.StartNewRecord();
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
     }
     public void MirrorYPos()
     {
@@ -267,7 +270,7 @@ public class PatternBuilder3D : MonoBehaviour
             }
         }
         UndoSystem.StartNewRecord();
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
     }
     public void MirrorYNeg()
     {
@@ -279,6 +282,6 @@ public class PatternBuilder3D : MonoBehaviour
             }
         }
         UndoSystem.StartNewRecord();
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
     }
 }

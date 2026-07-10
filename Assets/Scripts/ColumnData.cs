@@ -45,7 +45,7 @@ public class ColumnData : MonoBehaviour
     private LightColorer jumpPadLight;
     //private Gradient jumpPadParticleOrigGradient;
 
-    private static UnityAction syncronizeAll;
+    private static UnityAction synchronizeAll;
 
     private static UnityAction onSaveSelection;
     private static UnityAction<LoadSelectionMode> onLoadSelection;
@@ -95,8 +95,8 @@ public class ColumnData : MonoBehaviour
         ViewportUI.instance.onDragSelChanged += OnDragChanged;
         ViewportUI.instance.onDragSelValidate += OnDragValidate;
         ViewportUI.instance.onDragSelEnded += OnDragEnd;
-        syncronizeAll += Syncronize;
-        Syncronize();
+        synchronizeAll += Synchronize;
+        Synchronize();
         //UpdateColors();
     }
 
@@ -107,7 +107,7 @@ public class ColumnData : MonoBehaviour
         ViewportUI.instance.onDragSelChanged -= OnDragChanged;
         ViewportUI.instance.onDragSelValidate -= OnDragValidate;
         ViewportUI.instance.onDragSelEnded -= OnDragEnd;
-        syncronizeAll -= Syncronize;
+        synchronizeAll -= Synchronize;
     }
 
 #if IDLEANIM
@@ -161,7 +161,7 @@ public class ColumnData : MonoBehaviour
         heightTextTransform.rotation = Camera3DController.flatRotation;
     }
 
-    public void Syncronize()
+    public void Synchronize()
     {
         int height = cellData.GetHeight();
         UpdateHeightText();
@@ -379,9 +379,9 @@ public class ColumnData : MonoBehaviour
         }
         else return false;
     }
-    public static void SyncronizeAll()
+    public static void SynchronizeAll()
     {
-        syncronizeAll.Invoke();
+        synchronizeAll.Invoke();
     }
 
     static int isHoveredProperty = Shader.PropertyToID("_Hovered");
@@ -404,6 +404,8 @@ public class ColumnData : MonoBehaviour
     bool heightModified;
     CellPrefab prevPrefab;
     bool prefabModified;
+    bool prevSelected;
+    bool selectedModified;
     bool subscribedToUndoRecord = false;
     static bool anySubscribedToUndoRecord = false;
 
@@ -417,7 +419,7 @@ public class ColumnData : MonoBehaviour
     public void UserUnhovered() { hovered = false; if (HoveredColumn == this) HoveredColumn = null; propertyBlock.SetFloat(isHoveredProperty, 0f); UpdatePropertyBlock(); UpdateTextColor(); }
     public void ToggleSelectedIf(bool predicate) { if (predicate) ToggleSelected(); }
     public void ToggleSelectedIfHeight(int height) { if (cellData.height == height) ToggleSelected(); }
-    public void ToggleSelected(bool resetNeg = false)
+    public void ToggleSelected(bool recordChange = true)
     {
         selected = !selected;
 
@@ -428,9 +430,9 @@ public class ColumnData : MonoBehaviour
 
         propertyBlock.SetFloat(isSelectedProperty, (selected ^ (fakeSelected && selected != fakeSelectionVal)) ? 1f : 0f);
         //propertyBlock.SetFloat(isSelectedProperty, (selected) ? 1f : 0f);
-        SelectedChanged();
+        SelectedChanged(recordChange);
     }
-    void SelectedChanged()
+    void SelectedChanged(bool actuallyChanged = true)
     {
         UpdatePropertyBlock();
         UpdateTextColor();
@@ -451,6 +453,15 @@ public class ColumnData : MonoBehaviour
                 AmountOfSubscribedForChanges--;
             }
             subscribedToChanges = false;
+        }
+        if (actuallyChanged && !selectedModified && SettingsManager.settings.undoRecordSelectionChanges)
+        {
+            prevSelected = !selected;
+            selectedModified = true;
+            if (!subscribedToUndoRecord)
+                UndoSystem.onUndoRecord += RecordUndoData;
+            subscribedToUndoRecord = true;
+            anySubscribedToUndoRecord = true;
         }
     }
     
@@ -490,10 +501,10 @@ public class ColumnData : MonoBehaviour
         if (!selected) return;
         ToggleSelected();
     }
-    public void SetSelected(bool value)
+    public void SetSelected(bool value, bool isUndoAction = false)
     {
         if (value == selected) return;
-        ToggleSelected();
+        ToggleSelected(!isUndoAction);
     }
     public bool GetSelected() => selected;
     public void FloodFillSelect(ref ColumnData[,] columns, int height, bool select)
@@ -564,7 +575,7 @@ public class ColumnData : MonoBehaviour
                 anySubscribedToUndoRecord = true;
             }
         }
-        //Syncronize();
+        //Synchronize();
     }
 
     public void TogglePrefab(CellPrefab prefab)
@@ -661,7 +672,7 @@ public class ColumnData : MonoBehaviour
             fakeSelected = false;
             propertyBlock.SetFloat(isNegSelectedProperty, 0f);
             if (selected != fakeSelectionVal) ToggleSelected();
-            else SelectedChanged();
+            else SelectedChanged(false);
         }
         //selected = fakeSelectionVal;
         //fakeSelected = false;
@@ -741,15 +752,21 @@ public class ColumnData : MonoBehaviour
     {
         if (heightModified)
         {
-            UndoSystem.AddChangeToCurRecord(UndoCellData.FromHeightChange(cellData, prevHeight));
+            UndoSystem.AddChangeToCurRecord(UndoCellData.FromHeightChange(this, prevHeight));
             prevHeight = cellData.GetHeight();
             heightModified = false;
         }
         if (prefabModified)
         {
-            UndoSystem.AddChangeToCurRecord(UndoCellData.FromPrefabChange(cellData, prevPrefab));
+            UndoSystem.AddChangeToCurRecord(UndoCellData.FromPrefabChange(this, prevPrefab));
             prevPrefab = cellData.prefab;
             prefabModified = false;
+        }
+        if (selectedModified && SettingsManager.settings.undoRecordSelectionChanges)
+        {
+            UndoSystem.AddChangeToCurRecord(UndoCellData.FromSelectionChange(this, prevSelected));
+            prevSelected = selected;
+            selectedModified = false;
         }
         UndoSystem.onUndoRecord -= RecordUndoData;
         subscribedToUndoRecord = false;

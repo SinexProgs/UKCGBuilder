@@ -205,15 +205,15 @@ public class ViewportUI : MonoBehaviour
                 }
             }
 
-            if (modeIsPrefab) ColumnData.SyncronizeAll();
+            if (modeIsPrefab) ColumnData.SynchronizeAll();
             dragging = true;
         }
         else if (dragging)
         {
-            if (modeIsPrefab) ColumnData.SyncronizeAll();
+            if (modeIsPrefab) ColumnData.SynchronizeAll();
             startRayData = default;
             dragging = false;
-            onDragSelEnded.Invoke(modeIsPrefab);
+            onDragSelEnded?.Invoke(modeIsPrefab);
             UndoSystem.StartNewRecord();
         }
         int heightChange = AdvancedHotkeys.HeightChange * values.heightStep;
@@ -224,13 +224,13 @@ public class ViewportUI : MonoBehaviour
             else if (hit)
             {
                 lastColumnData.ApplyChange(CellChange.HeightAddChange(heightChange));
-                ColumnData.SyncronizeAll();
+                ColumnData.SynchronizeAll();
             }
             changesMade = true;
         }
         if (Hotkeys.OpenEditCells.IsDown() && ColumnData.AmountOfSubscribedForChanges > 0)
         {
-            CellData firstCell = PatternBuilder3D.instance.FindColumn(0, 0).cellData;
+            CellData firstCell;
             if (hit) firstCell = PatternBuilder3D.instance.FindColumn(hitInfo.transform).cellData;
             else firstCell = ColumnData.FirstSelected.cellData;
             EditCellsWindow.instance.Open(firstCell.prefab, firstCell.height);

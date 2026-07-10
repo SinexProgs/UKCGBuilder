@@ -252,6 +252,7 @@ public class SettingsContainer
     // General settings
     public bool uncappedHeight = false;
     public bool invertDragSelection = false;
+    public bool undoRecordSelectionChanges = true;
     public Vector2Int resolution = new(1920, 1080);
     public bool fullscreen = true;
     // UI settings

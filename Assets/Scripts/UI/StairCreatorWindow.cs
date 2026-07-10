@@ -61,7 +61,7 @@ public class StairCreatorWindow : MonoBehaviour
             column.ApplyChange(CellChange.HeightAddChange(Math.Abs(diff[compIndx]) * stairParams.stepHeight / stairParams.stepEvery));
             if (stairParams.autoPlacePrefab /*&& column.GetPosComp(compIndx) != stairPrefabSkip*/) column.ApplyChange(CellChange.PrefabChange(CellPrefab.Stairs));
         }
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
         UndoSystem.StartNewRecord();
         Close();
     }

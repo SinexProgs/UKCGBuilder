@@ -11,6 +11,7 @@ public class SettingsWindow : MonoBehaviour
     public TabSwitch tabSwitch;
     [Header("General Tab")]
     public Toggle uncappedHeightToggle;
+    public Toggle undoRecordSelectionChangesToggle;
     public FlagsDropdown UIScalingFlagsDropdown;
     public Text UIScalingFlagsLabel;
     public SliderRound UIScaleSlider;
@@ -88,6 +89,7 @@ public class SettingsWindow : MonoBehaviour
         SettingsManager.onSettingsLoaded.AddListener(UpdateAllSettings);
 
         uncappedHeightToggle.onValueChanged.AddListener(x => GetContainer().uncappedHeight = x);
+        undoRecordSelectionChangesToggle.onValueChanged.AddListener(x => GetContainer().undoRecordSelectionChanges = x);
         UIScalingFlagsDropdown.onValueChanged.AddListener(x =>
         {
             GetContainer().uiScalingMode = (UIScalingMode)x;
@@ -166,6 +168,7 @@ public class SettingsWindow : MonoBehaviour
     void UpdateAllSettings(SettingsContainer settings)
     {
         uncappedHeightToggle.isOn = settings.uncappedHeight;
+        undoRecordSelectionChangesToggle.isOn = settings.undoRecordSelectionChanges;
         UIScalingFlagsDropdown.value = (int)settings.uiScalingMode;
         UpdateUIScalingText();
         UIScaleSlider.value = settings.uiScalingFactor;

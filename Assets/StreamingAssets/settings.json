@@ -6,7 +6,7 @@
         "x": 1920,
         "y": 1080
     },
-    "fullscreen": true,
+    "fullscreen": false,
     "bigCrosshair": false,
     "uiScalingMode": 1,
     "uiScalingFactor": 1.0,

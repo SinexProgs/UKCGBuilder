@@ -327,7 +327,7 @@ public class SessionManager : MonoBehaviour
     {
         if (instance.cellChangeAction != null)
             instance.cellChangeAction.Invoke(change);
-        ColumnData.SyncronizeAll();
+        ColumnData.SynchronizeAll();
         if (change.type != CellChange.ChangeType.Unselect)
             SessionManager.instance.MakeModified();
     }
